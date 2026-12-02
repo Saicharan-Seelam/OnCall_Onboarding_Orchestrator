@@ -90,6 +90,21 @@ static class SetupSteps
         new("rabbit-config", "Configure RabbitMQ", SetupTarget.RabbitServer,
             "C:\\OnCall_Setup\\_CommonSetup\\release\\deliverables\\ConfigureRabbitMQ.ps1 -RabbitMQUser <user> -RabbitMQPassword ***** -RabbitMQVirtualHost <vhost>",
             "Invoke-SetupScript (Join-Path $p.Root '_CommonSetup\\release\\deliverables\\ConfigureRabbitMQ.ps1') @{ RabbitMQUser = $p.RabbitUser; RabbitMQPassword = $p.RabbitPassword; RabbitMQVirtualHost = $p.RabbitVirtualHost }"),
+        new("db-upgrade", "Upgrade the database", SetupTarget.AppServer,
+            "C:\\OnCall_Setup\\Delivery\\Upgrade.ps1 -Database <dbname>",
+            "Invoke-SetupScript (Join-Path $p.Root 'Delivery\\Upgrade.ps1') @{ Database = $p.DbName; Server = $p.DbServer }"),
+        new("app-ism-start", "Start ISM", SetupTarget.AppServer,
+            "Start-Service -Name ISM",
+            """
+            $service = Get-Service -Name 'ISM' -ErrorAction SilentlyContinue
+            if ($service -eq $null) { throw "ISM service not found. Ensure ISM is installed." }
+            if ($service.Status -eq 'Running') {
+                Write-Output "ISM service is already running."
+            } else {
+                Start-Service -Name 'ISM' -ErrorAction Stop
+                Write-Output "ISM service started successfully."
+            }
+            """),
         new("db-config", "Connect DB and Application", SetupTarget.DatabaseConnection,
             "Add/update <configuration name> in the HA database configurations of C:\\ProgramData\\Intergraph\\Cad\\cad-global.json.config",
             DbConfigCode),
