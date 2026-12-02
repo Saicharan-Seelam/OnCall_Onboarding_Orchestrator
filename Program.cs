@@ -94,7 +94,7 @@ app.MapPost("/api/import", async (ImportRequest request, ImportService service, 
 
 app.MapApplicationSetup();
 
-app.Run("http://127.0.0.1:5080");
+app.Run("http://0.0.0.0:5080");
 
 record UploadedFile(string Token, string FileName, string StoredPath, long SizeBytes, string Extension);
 record SqlRequest(string Server, string? Instance, int? Port, string Database, string AuthType, string? Username, string? Password, bool TrustServerCertificate = false);
