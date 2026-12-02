@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnCall Onboarding Orchestrator</title>
+<link rel="stylesheet" href="site.css?v=octave6">
+</head>
+<body>
+<header><p class="eyebrow">Octave</p><h1>OnCall Onboarding Orchestrator</h1><p>Local development build · Import BACPAC, restore BAK, or attach MDF/LDF to SQL Server</p></header>
+<nav class="tabs"><a href="index.html" class="active">Database Import</a><a href="application-setup.html">Application Setup</a><a href="onboarding-draft.html">Onboarding Draft</a></nav>
+<main>
+<section class="card">
+<h2><span class="num">01</span>Select database source</h2>
+<div class="filebox">
+<div class="row"><button id="localBtn">Choose file(s) from this computer</button><button class="secondary" id="shareBtn">Browse network share</button></div>
+<input id="localFiles" type="file" multiple accept=".bacpac,.bak,.mdf,.ldf" class="hidden">
+<p class="hint">Local files are uploaded to the application backend. For MDF/LDF, select both files. Large files may take time to upload.</p>
+<div id="selectedFiles" class="muted">No source file selected.</div>
+<div id="uploadStatus" class="status hidden" role="status" aria-live="polite"></div>
+</div>
+<div id="sharePanel" class="hidden" style="margin-top:14px">
+<label for="sharePath">Network share folder (UNC)</label><div class="row"><input id="sharePath" placeholder="\\\\fileserver\\share\\database-backups"><button id="browseShare">Browse</button></div>
+<div id="shareResults"></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="num">02</span>SQL Server connection</h2>
+<div class="grid">
+<div><label for="server">SQL Server host / VM name / IP</label><input id="server" placeholder="SQL-VM01 or 192.168.1.20"></div>
+<div><label for="instance">Instance name (optional)</label><input id="instance" placeholder="SQLEXPRESS"></div>
+<div><label for="port">TCP port (optional)</label><input id="port" type="number" placeholder="1433"></div>
+<div><label for="database">Target database name</label><input id="database" placeholder="CustomerDatabase"></div>
+<div><label for="auth">Authentication</label><select id="auth"><option value="windows">Windows Authentication (app process identity)</option><option value="sql">SQL Server Authentication</option></select></div>
+<div id="sqlUser"><label for="username">SQL username</label><input id="username" autocomplete="username"></div>
+<div id="sqlPass"><label for="password">SQL password</label><input id="password" type="password" autocomplete="new-password"></div>
+<div class="full"><label class="row" style="font-weight:400"><input id="trust" type="checkbox"> Trust server certificate (development only; prefer a trusted SQL TLS certificate)</label></div>
+</div>
+<div class="row" style="margin-top:14px"><button id="testBtn" class="secondary">Test SQL connection</button><span id="testStatus" class="muted"></span></div>
+</section>
+
+<section class="card">
+<h2><span class="num">03</span>File staging for SQL Server</h2>
+<label for="sqlStage">SQL Server-accessible staging directory</label>
+<input id="sqlStage" placeholder="\\SQL-VM01\SqlImport$ or D:\SqlImportStaging (if SQL Server is on this machine)">
+<p class="hint">Required for .bak and .mdf/.ldf. Uploaded or share-selected files are copied here before the restore/attach (skipped if the file is already in this folder); a staged .bak is removed after the restore, and the restored database files are created in the SQL Server instance's default data/log folders. Attached .mdf/.ldf copies stay in this folder and become the live database files. Enter the path exactly as both this app and SQL Server can reach it: for a remote SQL Server use a UNC share; use a local path only if SQL Server runs on this machine. The SQL Server service account needs read/write access, and the Windows account running this app needs write access.</p>
+</section>
+
+<section class="card">
+<h2><span class="num">04</span>Review and run import</h2>
+<label class="row" style="font-weight:400"><input id="replace" type="checkbox"> I understand this may overwrite an existing database (only applies to BAK restore; use with a verified backup)</label>
+<p class="hint">BACPAC import to an existing database is deliberately blocked in this initial build. The target database must not already exist. Database replacement is destructive; make a separate verified backup first.</p>
+<button id="importBtn">Start database operation</button>
+<div id="result" class="status hidden" role="status" aria-live="polite"></div>
+</section>
+<section class="card"><h2>Development notes</h2><p class="muted">This local build binds only to 127.0.0.1. Network-share browsing runs under the Windows account that starts the backend. SQL Server service permissions are separate from your Windows login. The first build performs the SQL operations directly; it does not yet include resumable jobs, cancellation, audit history, or production authentication.</p></section>
+</main>
+<script>
+let selected=[];
+const $=id=>document.getElementById(id);
+function status(el,msg,kind){el.textContent=msg;el.className="status "+(kind||"");el.classList.remove("hidden")}
+function renderFiles(){ $("selectedFiles").innerHTML=selected.length?selected.map((f,i)=>`<div class="fileitem"><span>${f.fileName} · ${(f.sizeBytes/1024/1024).toFixed(1)} MB</span><button class="secondary" data-remove="${i}">Remove</button></div>`).join(""):"No source file selected.";document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{selected.splice(+b.dataset.remove,1);renderFiles()})}
+$("localBtn").onclick=()=>$("localFiles").click();
+// A new primary file (.bacpac/.bak/.mdf) replaces the previous selection; an .ldf only pairs with an .mdf.
+function addSelection(item){const ext=item.extension;if(ext===".ldf")selected=selected.filter(x=>x.extension===".mdf");else selected=ext===".mdf"?selected.filter(x=>x.extension===".ldf"):[];selected.push(item);renderFiles()}
+function uploadFile(f,onProgress){return new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open("POST","/api/files/upload");xhr.upload.onprogress=ev=>{if(ev.lengthComputable)onProgress(ev.loaded/ev.total)};xhr.onload=()=>{let d=null;try{d=JSON.parse(xhr.responseText)}catch{}if(xhr.status>=200&&xhr.status<300&&d)resolve(d);else reject(Error((d&&(d.error||d.title))||`Upload failed (HTTP ${xhr.status}).`))};xhr.onerror=()=>reject(Error("Upload failed: connection to the backend was lost."));const fd=new FormData();fd.append("file",f);xhr.send(fd)})}
+$("localFiles").onchange=async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;const out=$("uploadStatus");$("localBtn").disabled=true;let failed=false;
+for(const f of files){try{const d=await uploadFile(f,p=>status(out,`Uploading ${f.name} · ${(p*100).toFixed(0)}% of ${(f.size/1024/1024).toFixed(1)} MB…`));addSelection(d)}catch(err){failed=true;status(out,`Upload of ${f.name} failed: ${err.message}`,"bad")}}
+if(!failed)out.classList.add("hidden");$("localBtn").disabled=false};
+$("shareBtn").onclick=()=>$("sharePanel").classList.toggle("hidden");
+$("browseShare").onclick=async()=>{const path=$("sharePath").value.trim();const box=$("shareResults");box.textContent="Loading…";try{const r=await fetch("/api/files/network-share?path="+encodeURIComponent(path));const d=await r.json();if(!r.ok)throw Error(d.error||d.title||"Browse failed");box.innerHTML=`<p class="hint">Current folder: ${d.path}</p>`+d.directories.map(x=>`<div class="fileitem"><span>📁 ${x.name}</span><button class="secondary" data-dir="${encodeURIComponent(x.path)}">Open</button></div>`).join("")+d.files.map(x=>`<div class="fileitem"><span>📄 ${x.name} · ${(x.sizeBytes/1024/1024).toFixed(1)} MB</span><button data-file="${encodeURIComponent(x.path)}">Use this file</button></div>`).join("");box.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{$("sharePath").value=decodeURIComponent(b.dataset.dir);$("browseShare").click()});box.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{const p=decodeURIComponent(b.dataset.file);addSelection({fileName:p.split(/[\\/]/).pop(),storedPath:p,sizeBytes:0,extension:p.slice(p.lastIndexOf(".")).toLowerCase(),isNetworkPath:true})})}catch(e){box.textContent=e.message}};
+$("auth").onchange=()=>{const sql=$("auth").value==="sql";$("sqlUser").classList.toggle("hidden",!sql);$("sqlPass").classList.toggle("hidden",!sql)};
+$("auth").dispatchEvent(new Event("change"));
+function sqlRequest(){return {server:$("server").value.trim(),instance:$("instance").value.trim()||null,port:$("port").value?Number($("port").value):null,database:$("database").value.trim(),authType:$("auth").value,username:$("username").value,password:$("password").value,trustServerCertificate:$("trust").checked}}
+$("testBtn").onclick=async()=>{const out=$("testStatus");out.textContent="Testing…";try{const r=await fetch("/api/sql/test",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sqlRequest())});const d=await r.json();if(!r.ok)throw Error(d.error);out.textContent=`Connected · ${d.serverName} · SQL ${d.productVersion} · ${d.edition}`}catch(e){out.textContent="Connection failed: "+e.message}};
+$("importBtn").onclick=async()=>{const out=$("result");if(!selected.length){status(out,"Select a source file first.","bad");return}const primary=selected.find(x=>[".bacpac",".bak",".mdf"].includes(x.extension));const ldf=selected.find(x=>x.extension===".ldf");if(!primary){status(out,"Choose a .bacpac, .bak or .mdf file. An LDF must be paired with its MDF.","bad");return}if(primary.extension===".mdf"&&!ldf){status(out,"Select both the .mdf and matching .ldf file.","bad");return}if(!confirm("Run this database operation against "+$("server").value+" / "+$("database").value+"? Ensure you have a verified backup."))return;
+$("importBtn").disabled=true;status(out,"Operation started. This may take several minutes. Keep this browser tab open…");
+try{let primaryPath=primary.storedPath;if(primary.isNetworkPath)primaryPath=primary.storedPath;const body={sql:sqlRequest(),filePath:primaryPath,secondaryFilePath:ldf?.storedPath||null,sqlServerStagingDirectory:$("sqlStage").value.trim()||null,replaceExisting:$("replace").checked};const r=await fetch("/api/import",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||d.title||"Import failed");{const s=sqlRequest();localStorage.setItem("lastImport",JSON.stringify({server:s.server,instance:s.instance,port:s.port,database:s.database,authType:s.authType,username:s.authType==="sql"?s.username:"",trustServerCertificate:s.trustServerCertificate}))}status(out,`SUCCESS · ${d.method}\nDatabase: ${d.database}\n${d.message}\nCompleted: ${d.completedAt}`,"good")}catch(e){status(out,"FAILED · "+e.message,"bad")}finally{$("importBtn").disabled=false}};
+</script></body></html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Application Setup · OnCall Onboarding Orchestrator</title>
+<link rel="stylesheet" href="site.css?v=octave6">
+
+</head>
+<body>
+<header><p class="eyebrow">Octave</p><h1>OnCall Onboarding Orchestrator</h1><p>Local development build · Install OnCall on the Application Server and RabbitMQ Server</p></header>
+<nav class="tabs"><a href="index.html">Database Import</a><a href="application-setup.html" class="active">Application Setup</a><a href="onboarding-draft.html">Onboarding Draft</a></nav>
+<main>
+
+<section class="card">
+<h2><span class="num">01</span>Target servers</h2>
+<div class="grid">
+<div><label for="appServer">Application Server machine name</label><input id="appServer" placeholder="APP-VM01"></div>
+<div><label for="rabbitServer">RabbitMQ Server machine name</label><input id="rabbitServer" placeholder="RMQ-VM01"></div>
+<div class="full row"><input type="checkbox" id="sameServer" checked><label for="sameServer" style="margin:0">RabbitMQ is installed on the same machine as the Application Server</label></div>
+<div><label for="username">Administrator user name (optional)</label><input id="username" placeholder="DOMAIN\adminuser or VMNAME\adminuser" autocomplete="off"></div>
+<div><label for="password">Password</label><input id="password" type="password" autocomplete="new-password"></div>
+<div class="full row"><input type="checkbox" id="useSsl"><label for="useSsl" style="margin:0">Connect over HTTPS — recommended for Azure VMs and machines outside the domain</label>
+<label for="wsmanPort" style="margin:0 0 0 18px">Remoting port</label><input id="wsmanPort" type="number" min="1" max="65535" placeholder="5986" style="width:110px"></div>
+<p class="hint full" style="margin-top:-8px">Leave the port empty for the default (5985 HTTP / 5986 HTTPS). If your network blocks those, use the port the server listens on, e.g. 10443.</p>
+</div>
+<p class="hint">Leave the user name empty to use the Windows account running this application (works only if this machine is joined to the servers' domain). If this machine is not domain-joined, enter credentials: for a domain server use <code>DOMAIN\user</code> without HTTPS (Kerberos), for a VM's local account use <code>VMNAME\adminuser</code> with HTTPS. The account must be an administrator on the target servers. Remote servers are reached through PowerShell remoting (WinRM), which must be enabled on them. For an Azure VM, use an IP address or DNS name that resolves from this machine, and allow port 5985/5986 in the VM's network security group.</p>
+<div class="row"><button class="secondary" id="testApp">Test Application Server</button><button class="secondary" id="testRabbit">Test RabbitMQ Server</button></div>
+<div id="testStatus" class="status hidden"></div>
+</section>
+
+<section class="card">
+<h2><span class="num">02</span>Setup files on the server</h2>
+<div class="grid">
+<div><label for="targetRoot">Setup folder on the Application Server</label><input id="targetRoot" value="C:\OnCall_Setup"></div>
+</div>
+<p class="hint">Path on the Application Server (and RabbitMQ Server) where the setup files have already been copied. It must contain <code>Delivery</code> and <code>_CommonSetup</code>. The steps run the scripts directly from this folder. <b>Test Application Server</b> checks that the main scripts are there.</p>
+</section>
+
+<section class="card">
+<h2><span class="num">03</span>RabbitMQ configuration</h2>
+<div class="grid">
+<div><label for="rabbitUser">RabbitMQ user</label><input id="rabbitUser" value="rabbitmquser" autocomplete="off"></div>
+<div><label for="rabbitPassword">RabbitMQ password</label><input id="rabbitPassword" type="password" autocomplete="new-password"></div>
+<div><label for="rabbitVhost">RabbitMQ virtual host</label><input id="rabbitVhost" value="cad-listen"></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="num">04</span>Installation steps</h2>
+<p class="muted">Steps run one at a time, never in parallel, in the order shown: Application Server steps 1–4, the onboarding draft, Application Server steps 5–6, the RabbitMQ Server steps (also when both are the same machine), and finally Connect DB and Application. The run stops at the first failure. Untick steps that are already done to resume from a later step.</p>
+<div id="steps"></div>
+</section>
+
+<section class="card">
+<h2><span class="num">05</span>Connect DB and Application</h2>
+<p class="muted">Written to <code>C:\ProgramData\Intergraph\Cad\cad-global.json.config</code> on the Application Server, under the HA database configurations element. This is the last step, run after the RabbitMQ configuration. The SQL Server and database are also used by the onboarding draft. Pre-filled from the last database import.</p>
+<div class="grid">
+<div><label for="dbServer">SQL Server (host[\instance][,port])</label><input id="dbServer" placeholder="INWIN2025DBSRV"></div>
+<div><label for="dbName">Database name</label><input id="dbName" placeholder="INOCTOCD111DDB"></div>
+<div><label for="dbAuth">Authentication used to read the database</label><select id="dbAuth"><option value="windows">Windows Authentication (app process identity)</option><option value="sql">SQL Server Authentication</option></select></div>
+<div class="row" style="align-self:end"><input type="checkbox" id="dbTrust"><label for="dbTrust" style="margin:0;font-weight:400">Trust server certificate</label></div>
+<div class="dbsql hidden"><label for="dbLogin">SQL login</label><input id="dbLogin" autocomplete="off"></div>
+<div class="dbsql hidden"><label for="dbLoginPassword">SQL login password</label><input id="dbLoginPassword" type="password" autocomplete="new-password"></div>
+<div class="full row"><button class="secondary" id="dbLoad">Load from database</button><span class="hint" style="margin:0">Reads the configuration name from <code>cadsysteminfo</code> and the owner/user from the database users.</span></div>
+<div><label for="dbConfigName">Database configuration name</label><input id="dbConfigName" list="dbConfigNames" placeholder="qa_oncall_111ddb"><datalist id="dbConfigNames"></datalist></div>
+<div><label for="dbHaType">HIGH_AVAILABILITY_TYPE</label><input id="dbHaType" value="AAG"></div>
+<div><label for="dbOwner">OWNER</label><input id="dbOwner" list="dbPrincipals" placeholder="oncall_qa_hxgn_owner"></div>
+<div><label for="dbUser">USER</label><input id="dbUser" list="dbPrincipals" placeholder="oncall_qa_hxgn_user"><datalist id="dbPrincipals"></datalist></div>
+<div><label for="dbUserPassword">USER_PASSWORD</label><input id="dbUserPassword" type="password" autocomplete="new-password"></div>
+</div>
+<p class="hint">CONNECTION_STRING is written as <code>Server=&lt;SQL Server&gt;;Database=&lt;database&gt;</code>, DATABASE_TYPE as <code>SQL Server</code> and ENCRYPTION_ALGORITHM as <code>PlainText</code> (the password is stored unencrypted in the file). A backup of the file is saved next to it before the change.</p>
+<div id="dbStatus" class="status hidden"></div>
+</section>
+
+<section class="card">
+<h2><span class="num">06</span>Onboarding draft and run</h2>
+<div class="grid">
+<div><label for="customerName">Customer / environment name (for the draft)</label><input id="customerName" placeholder="Contoso Police – QA"></div>
+<div><label for="upgradeDir">Upgrade folder on the Application Server</label><input id="upgradeDir" value="C:\Program Files\Intergraph\sql\upgrade"></div>
+<div class="row" style="align-self:end"><input type="checkbox" id="pauseReview" checked><label for="pauseReview" style="margin:0;font-weight:400">Pause after the draft is generated so it can be reviewed before continuing</label></div>
+</div>
+<p class="hint">The draft is generated after step 4 (OnCall prerequisites, which install <code>C:\Program Files\Intergraph\sql\upgrade</code>). It contains the executive summary, the database version from <code>SchemaHistory</code>, the upgrade path, the schema changes read from the upgrade <code>.xml</code> files, and all implementation instructions. To produce only the draft, tick just <b>Generate onboarding draft</b>.</p>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="row" style="margin-top:14px"><button id="startBtn">Start installation</button><button class="secondary hidden" id="cancelBtn">Cancel</button><span id="overall" class="muted"></span></div>
+<div id="review" class="status hidden"></div>
+<div id="draftPanel" class="hidden draft-panel">
+<div class="row"><label for="draftSelect" class="inline-label"><b>Onboarding draft</b></label><select id="draftSelect" class="draft-select"></select>
+<a id="draftOpen" class="button-link" href="onboarding-draft.html" target="_blank" rel="noopener">Open draft</a><button class="secondary" id="draftDownloadMd">Download .md</button><button class="secondary" id="draftDownloadHtml">Download .html</button><button id="continueBtn" class="hidden">Continue installation</button></div>
+</div>
+<div id="result" class="status hidden" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script src="draft.js?v=2"></script>
+<script>
+const $ = id => document.getElementById(id);
+let stepDefs = [];
+let job = null;
+let pollTimer = null;
+const openLogs = new Set();
+const baseTitle = document.title;
+
+function showStatus(el, msg, kind) { el.textContent = msg; el.className = "status " + (kind || ""); }
+function fmtDuration(a, b) {
+  if (!a) return "";
+  const s = Math.max(0, Math.round(((b ? new Date(b) : new Date()) - new Date(a)) / 1000));
+  return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`;
+}
+async function api(url, options) {
+  const r = await fetch(url, options);
+  if (r.status === 204) return null;
+  let d = null; try { d = await r.json(); } catch {}
+  if (!r.ok) throw Error((d && (d.error || d.title)) || `Request failed (HTTP ${r.status})`);
+  return d;
+}
+const post = (url, body) => api(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+const wsmanPort = () => { const n = parseInt($("wsmanPort").value, 10); return n > 0 && n < 65536 ? n : null; };
+
+// ---- Servers ----
+function syncServers() {
+  $("rabbitServer").disabled = $("sameServer").checked;
+  if ($("sameServer").checked) $("rabbitServer").value = $("appServer").value;
+}
+$("sameServer").onchange = syncServers;
+$("appServer").oninput = syncServers;
+
+async function testServer(server, label) {
+  const out = $("testStatus");
+  if (!server.trim()) { showStatus(out, `Enter the ${label} machine name first.`, "bad"); return; }
+  showStatus(out, `Connecting to ${server}…`);
+  try {
+    const d = await post("/api/setup/test-server", { server, username: $("username").value, password: $("password").value, targetRoot: $("targetRoot").value, useSsl: $("useSsl").checked, port: wsmanPort() });
+    const i = d.details;
+    const missing = [].concat(i.missingFiles || []).filter(x => typeof x === "string");
+    const filesOk = i.setupFolderExists && !missing.length;
+    const lines = [`${label}: connected via ${d.connection}`, `Computer: ${i.computer} · ${i.os} · PowerShell ${i.powershell}`, `Running as: ${i.user} · Administrator: ${i.isAdmin ? "yes" : "NO"}`,
+      !i.setupFolderExists ? `⚠ Setup folder ${i.setupFolder} does not exist on this server.`
+        : missing.length ? `⚠ Setup folder ${i.setupFolder} is missing: ${missing.join(", ")}` : `Setup folder ${i.setupFolder}: setup scripts found`];
+    if (!i.isAdmin) lines.push("⚠ Installation requires administrator rights on this server.");
+    showStatus(out, lines.join("\n"), i.isAdmin && filesOk ? "good" : "bad");
+  } catch (e) { showStatus(out, `${label} (${server}): ${e.message}`, "bad"); }
+}
+$("testApp").onclick = () => testServer($("appServer").value, "Application Server");
+$("testRabbit").onclick = () => { syncServers(); testServer($("rabbitServer").value, "RabbitMQ Server"); };
+
+// ---- Steps ----
+function stepState(id) { return job && job.steps.find(s => s.id === id); }
+function renderSteps() {
+  const box = $("steps");
+  const running = job && job.status === "Running";
+  box.innerHTML = "";
+  const labels = { app: "Application Server", draft: "Onboarding draft (after step 4, before step 5)", rabbit: "RabbitMQ Server", db: "Connect DB and Application (on the Application Server)" };
+  // Groups follow execution order; a target split by other steps (e.g. the draft) gets a header per segment.
+  let lastTarget = null;
+  stepDefs.forEach(d => {
+    const target = d.target;
+    if (target !== lastTarget) {
+      lastTarget = target;
+      const g = document.createElement("div"); g.className = "group-title";
+      const server = target !== "rabbit" ? $("appServer").value : ($("sameServer").checked ? $("appServer").value : $("rabbitServer").value);
+      g.textContent = `${labels[target] || target}${server ? " · " + server : ""}`;
+      box.append(g);
+    }
+    {
+      const n = stepDefs.filter(x => x.target === target).indexOf(d);
+      const st = stepState(d.id);
+      const el = document.createElement("div"); el.className = "step";
+      const head = document.createElement("div"); head.className = "step-head";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "chk-" + d.id;
+      cb.checked = localStorage.getItem("setup-skip-" + d.id) !== "1"; cb.disabled = running;
+      cb.onchange = () => localStorage.setItem("setup-skip-" + d.id, cb.checked ? "0" : "1");
+      const title = document.createElement("label"); title.className = "title"; title.htmlFor = cb.id; title.style.margin = 0;
+      const strong = document.createElement("strong"); strong.textContent = `${n + 1}. ${d.title}`;
+      const cmdText = d.command.split("C:\\OnCall_Setup").join(($("targetRoot").value.trim() || "C:\\OnCall_Setup").replace(/\\+$/, ""));
+      const code = document.createElement("code"); code.textContent = cmdText; code.title = cmdText;
+      title.append(strong, code);
+      if (d.id === "app-firewall") { const w = document.createElement("span"); w.className = "hint warn"; w.textContent = "Disables all firewall profiles on the server. Use only on demo/test machines."; title.append(w); }
+      const badge = document.createElement("span");
+      const status = st ? (st.selected ? st.status : "Not selected") : "";
+      badge.className = "badge " + (st ? st.status : ""); badge.textContent = status + (st && st.startedAt ? " · " + fmtDuration(st.startedAt, st.completedAt) : "");
+      head.append(cb, title);
+      if (st) head.append(badge);
+      if (st && st.logLineCount) {
+        const t = document.createElement("button"); t.className = "secondary"; t.style.padding = "4px 9px"; t.style.fontSize = "12px";
+        t.textContent = openLogs.has(d.id) ? "Hide log" : "Show log";
+        t.onclick = () => { openLogs.has(d.id) ? openLogs.delete(d.id) : openLogs.add(d.id); renderSteps(); };
+        head.append(t);
+      }
+      el.append(head);
+      if (st && st.message && st.status !== "Succeeded") { const m = document.createElement("div"); m.className = "msg " + (st.status === "Failed" ? "warn" : "muted"); m.textContent = st.message; el.append(m); }
+      if (st && openLogs.has(d.id) && st.logLineCount) {
+        const pre = document.createElement("pre");
+        pre.textContent = (st.logLineCount > st.log.length ? `… ${st.logLineCount - st.log.length} earlier lines are in the log file …\n` : "") + st.log.join("\n");
+        el.append(pre);
+        requestAnimationFrame(() => pre.scrollTop = pre.scrollHeight);
+      }
+      box.append(el);
+    }
+  });
+  renderOverall();
+}
+
+function renderOverall() {
+  const running = job && job.status === "Running";
+  $("startBtn").disabled = !!running;
+  $("cancelBtn").classList.toggle("hidden", !running);
+  if (job && job.draftFile) {
+    const name = job.draftFile.split(/[\\/]/).pop();
+    if (name !== lastJobDraft) { lastJobDraft = name; refreshDrafts(name); }
+  }
+  $("continueBtn").classList.toggle("hidden", !(job && job.awaitingReview));
+  if (job && job.awaitingReview) showStatus($("review"), "⏸ Installation paused. Review the onboarding draft (Open draft below), then click 'Continue installation' (or Cancel).", "");
+  else $("review").className = "status hidden";
+  if (!job) { $("overall").textContent = ""; $("progressBar").style.width = "0"; return; }
+  const sel = job.steps.filter(s => s.selected);
+  const done = sel.filter(s => s.status !== "Pending" && s.status !== "Running").length;
+  $("progressBar").style.width = (sel.length ? (done / sel.length) * 100 : 0) + "%";
+  const current = job.steps.find(s => s.status === "Running");
+  $("overall").textContent = running
+    ? (job.awaitingReview ? `Paused for draft review · ${done}/${sel.length} steps done` : `Running ${current ? current.title + " on " + current.server : ""} · ${done}/${sel.length} steps done · ${fmtDuration(job.startedAt)}`)
+    : `${job.status} · ${done}/${sel.length} steps · ${fmtDuration(job.startedAt, job.completedAt)}`;
+  const out = $("result");
+  if (!running) {
+    const failed = job.steps.find(s => s.status === "Failed");
+    const msg = job.status === "Succeeded" ? "SUCCESS · All selected installation steps completed."
+      : job.status === "Cancelled" ? "CANCELLED · The installation was cancelled."
+      : `FAILED · ${failed ? failed.title + " on " + failed.server + ": " + (failed.message || "") : "see the step logs"}`;
+    showStatus(out, `${msg}\nFull log: ${job.logFile}`, job.status === "Succeeded" ? "good" : "bad");
+  } else out.className = "status hidden";
+}
+
+async function poll() {
+  clearTimeout(pollTimer);
+  const wasRunning = job && job.status === "Running";
+  const wasAwaiting = job && job.awaitingReview;
+  try { job = await api("/api/setup/jobs/current"); } catch { /* keep last state */ }
+  if (job && job.status === "Running") {
+    const cur = job.steps.find(s => s.status === "Running");
+    if (cur) openLogs.add(cur.id);
+    document.title = job.awaitingReview ? `📝 Draft ready for review · ${baseTitle}` : `⏳ ${cur ? cur.title : "Installing"} · ${baseTitle}`;
+    if (job.awaitingReview && !wasAwaiting) {
+      if ("Notification" in window && Notification.permission === "granted") new Notification("Onboarding draft ready", { body: "Review it and continue the installation." });
+    }
+    pollTimer = setTimeout(poll, 2000);
+  } else if (wasRunning && job) {
+    notifyDone();
+  }
+  renderSteps();
+}
+
+// ---- Onboarding drafts (saved in App_Data/drafts, kept across restarts; viewed on the Onboarding Draft page) ----
+let lastJobDraft = null;
+async function refreshDrafts(select) {
+  let list = [];
+  try { list = await Drafts.listDrafts(); } catch { return; }
+  const sel = $("draftSelect");
+  sel.innerHTML = "";
+  for (const d of list) { const o = document.createElement("option"); o.value = d.name; o.textContent = Drafts.draftLabel(d); sel.append(o); }
+  $("draftPanel").classList.toggle("hidden", !list.length);
+  if (select && list.some(d => d.name === select)) sel.value = select;
+  syncDraftLink();
+}
+function syncDraftLink() { $("draftOpen").href = `onboarding-draft.html?name=${encodeURIComponent($("draftSelect").value)}`; }
+$("draftSelect").onchange = syncDraftLink;
+$("draftDownloadMd").onclick = () => $("draftSelect").value && Drafts.downloadMarkdown($("draftSelect").value);
+$("draftDownloadHtml").onclick = () => $("draftSelect").value && Drafts.downloadHtml($("draftSelect").value).catch(e => alert(e.message));$("continueBtn").onclick = async () => {
+  if (!job) return;
+  try { await post(`/api/setup/jobs/${job.id}/continue`); poll(); } catch (e) { alert(e.message); }
+};
+
+function notifyDone() {
+  const ok = job.status === "Succeeded";
+  document.title = `${ok ? "✅ Setup completed" : job.status === "Cancelled" ? "⚠ Setup cancelled" : "❌ Setup failed"} · ${baseTitle}`;
+  if ("Notification" in window && Notification.permission === "granted")
+    new Notification(ok ? "OnCall setup completed" : `OnCall setup ${job.status.toLowerCase()}`, { body: ok ? "All selected steps completed." : (job.steps.find(s => s.status === "Failed")?.message || "") });
+}
+
+$("startBtn").onclick = async () => {
+  syncServers();
+  const steps = stepDefs.filter(d => $("chk-" + d.id).checked).map(d => d.id);
+  if (!steps.length) { showStatus($("result"), "Select at least one step.", "bad"); return; }
+  if ($("username").value.trim() && !$("password").value) { showStatus($("result"), `Enter the password for ${$("username").value.trim()} in section 1 (passwords are not kept after the page is reloaded).`, "bad"); $("password").focus(); return; }
+  const appServer = $("appServer").value.trim(), rabbitServer = $("rabbitServer").value.trim();
+  if (!confirm(`Run ${steps.length} installation step(s) on ${appServer || "-"}${rabbitServer && rabbitServer !== appServer ? " and " + rabbitServer : ""}?\n\nThis installs software and changes server configuration.`)) return;
+  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+  openLogs.clear();
+  try {
+    job = await post("/api/setup/jobs", {
+      appServer, rabbitServer, username: $("username").value, password: $("password").value,
+      targetRoot: $("targetRoot").value.trim(), rabbitUser: $("rabbitUser").value.trim(),
+      rabbitPassword: $("rabbitPassword").value, rabbitVirtualHost: $("rabbitVhost").value.trim(), steps, useSsl: $("useSsl").checked, port: wsmanPort(),
+      dbServer: $("dbServer").value.trim(), dbName: $("dbName").value.trim(), dbConfigName: $("dbConfigName").value.trim(),
+      dbOwner: $("dbOwner").value.trim(), dbUser: $("dbUser").value.trim(), dbUserPassword: $("dbUserPassword").value, dbHaType: $("dbHaType").value.trim(),
+      dbAuthType: $("dbAuth").value, dbLogin: $("dbLogin").value, dbLoginPassword: $("dbLoginPassword").value, dbTrustServerCertificate: $("dbTrust").checked,
+      customerName: $("customerName").value.trim(), pauseForReview: $("pauseReview").checked, upgradeDir: $("upgradeDir").value.trim()
+    });
+    poll();
+  } catch (e) { showStatus($("result"), "Could not start: " + e.message, "bad"); }
+};
+$("cancelBtn").onclick = async () => {
+  if (!job || !confirm("Cancel the installation? The step that is running now is stopped and may leave the server partly installed.")) return;
+  try { await post(`/api/setup/jobs/${job.id}/cancel`); poll(); } catch (e) { alert(e.message); }
+};
+
+// Keep form values (except passwords) across reloads.
+const persisted = ["appServer", "rabbitServer", "username", "targetRoot", "rabbitUser", "rabbitVhost", "wsmanPort", "dbServer", "dbName", "dbAuth", "dbLogin", "dbConfigName", "dbHaType", "dbOwner", "dbUser", "customerName", "upgradeDir"];
+for (const id of persisted) {
+  const v = localStorage.getItem("setup-" + id); if (v !== null) $(id).value = v;
+  $(id).addEventListener("change", () => localStorage.setItem("setup-" + id, $(id).value));
+}
+for (const id of ["sameServer", "useSsl", "pauseReview"]) {
+  const v = localStorage.getItem("setup-" + id); if (v !== null) $(id).checked = v === "1";
+  $(id).addEventListener("change", () => localStorage.setItem("setup-" + id, $(id).checked ? "1" : "0"));
+}
+$("appServer").addEventListener("input", renderSteps);
+$("rabbitServer").addEventListener("input", renderSteps);
+$("sameServer").addEventListener("change", renderSteps);
+$("targetRoot").addEventListener("input", renderSteps);
+syncServers();
+
+// ---- Database connection ----
+(() => {
+  // Pre-fill from the last successful import on the Database Import page, unless already set here.
+  let last = null; try { last = JSON.parse(localStorage.getItem("lastImport") || "null"); } catch {}
+  if (last) {
+    let server = last.server || "";
+    if (last.port) server += "," + last.port; else if (last.instance) server += "\\" + last.instance;
+    if (!$("dbServer").value && server) $("dbServer").value = server;
+    if (!$("dbName").value && last.database) $("dbName").value = last.database;
+    if (localStorage.getItem("setup-dbAuth") === null && last.authType) $("dbAuth").value = last.authType;
+    if (!$("dbLogin").value && last.username) $("dbLogin").value = last.username;
+    if (last.trustServerCertificate) $("dbTrust").checked = true;
+  }
+  const syncAuth = () => document.querySelectorAll(".dbsql").forEach(e => e.classList.toggle("hidden", $("dbAuth").value !== "sql"));
+  $("dbAuth").addEventListener("change", syncAuth); syncAuth();
+})();
+
+$("dbLoad").onclick = async () => {
+  const out = $("dbStatus");
+  showStatus(out, "Reading the database…");
+  try {
+    const d = await post("/api/setup/database-info", {
+      server: $("dbServer").value.trim(), database: $("dbName").value.trim(), authType: $("dbAuth").value,
+      username: $("dbLogin").value, password: $("dbLoginPassword").value, trustServerCertificate: $("dbTrust").checked
+    });
+    $("dbConfigNames").innerHTML = ""; $("dbPrincipals").innerHTML = "";
+    for (const n of d.configurationNames) { const o = document.createElement("option"); o.value = n; $("dbConfigNames").append(o); }
+    for (const n of d.principals) { const o = document.createElement("option"); o.value = n; $("dbPrincipals").append(o); }
+    if (d.configurationNames.length) $("dbConfigName").value = d.configurationNames[0];
+    if (d.owner) $("dbOwner").value = d.owner;
+    if (d.user) $("dbUser").value = d.user;
+    for (const id of ["dbConfigName", "dbOwner", "dbUser"]) $(id).dispatchEvent(new Event("change"));
+    const lines = [`Configuration name (${d.cadSystemInfo}): ${d.configurationNames.join(", ") || "none found"}`,
+      `OWNER: ${d.owner || "not detected, please enter"} · USER: ${d.user || "not detected, please enter"}`,
+      `Database users: ${d.principals.join(", ") || "none"}`];
+    if (d.configurationNames.length > 1) lines.push("⚠ Several configuration names found; the first one was selected. Check it.");
+    lines.push("Enter the USER_PASSWORD before starting the installation.");
+    showStatus(out, lines.join("\n"), d.configurationNames.length && d.owner && d.user ? "good" : "bad");
+  } catch (e) { showStatus(out, "Could not read the database: " + e.message, "bad"); }
+};
+
+(async () => {
+  stepDefs = await api("/api/setup/steps");
+  await poll();
+  await refreshDrafts($("draftSelect").value || null);
+})();
+</script>
+</body>
+</html>

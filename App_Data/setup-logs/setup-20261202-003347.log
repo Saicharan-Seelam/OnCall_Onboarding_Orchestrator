@@ -1,0 +1,59 @@
+00:33:47 [app-dotnet] === .NET installation on INHACKATHONSRV ===
+00:33:52 [app-dotnet] > C:\OnCall_Setup\_CommonSetup\release\scripts\InstallDotNet.ps1
+00:33:52 [app-dotnet] Starting .NET 10.0.15 installations...
+00:33:52 [app-dotnet] Starting .NET 10.0.15 installations...
+00:33:53 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+00:33:53 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+00:33:54 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+00:33:54 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+00:33:56 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+00:33:56 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+00:33:57 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+00:33:57 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+00:33:57 [app-dotnet] 
+00:33:57 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+00:33:57 [app-dotnet] 
+00:33:57 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+00:34:35 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+00:34:35 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+00:34:35 [app-dotnet] 
+00:34:35 [app-dotnet] .NET Framework and Core installations completed successfully
+00:34:35 [app-dotnet] 
+00:34:35 [app-dotnet] .NET Framework and Core installations completed successfully
+00:34:36 [app-choco] === Chocolatey installation on INHACKATHONSRV ===
+00:34:38 [app-choco] Chocolatey is already installed: C:\ProgramData\chocolatey\bin\choco.exe
+00:34:39 [app-firewall] === Turn off Windows Firewall on INHACKATHONSRV ===
+00:34:45 [app-firewall] Firewall profile Domain: Enabled=False
+00:34:45 [app-firewall] Firewall profile Private: Enabled=False
+00:34:45 [app-firewall] Firewall profile Public: Enabled=False
+00:34:46 [app-prereq] === OnCall prerequisite installation on INHACKATHONSRV ===
+00:34:49 [app-prereq] > C:\OnCall_Setup\Delivery\Setup.ps1
+00:34:51 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+00:34:51 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+00:34:53 [app-prereq] Chocolatey v2.7.5
+00:34:53 [app-prereq] Nothing to change. Config already set.
+00:34:54 [app-prereq] Chocolatey v2.7.5
+00:34:54 [app-prereq] Upgrading the following packages:
+00:34:54 [app-prereq] cadglobalconfig;ism;ismadmin;oncall.iis.install;OnCall.iwaserver;sqlsysclrtypes;UrlRewrite;vcredist140;webdeploy;maintaincaddb;cad_db_utility
+00:34:54 [app-prereq] By upgrading, you accept licenses for the packages.
+00:35:01 [app-prereq] cadglobalconfig v0.0.3 is the latest version available based on your source(s).
+00:35:01 [app-prereq] ISM v11.2.0.606 is the latest version available based on your source(s).
+00:35:01 [app-prereq] ismadmin v11.2.0.55 is the latest version available based on your source(s).
+00:35:01 [app-prereq] oncall.iis.install v1.0.1 is the latest version available based on your source(s).
+00:35:01 [app-prereq] OnCall.iwaserver v11.2.0.54 is the latest version available based on your source(s).
+00:35:01 [app-prereq] sqlsysclrtypes v11.2.5058.2 is the latest version available based on your source(s).
+00:35:01 [app-prereq] UrlRewrite v2.1.20171010 is the latest version available based on your source(s).
+00:35:01 [app-prereq] vcredist140 v14.38.33130 is the latest version available based on your source(s).
+00:35:01 [app-prereq] Webdeploy v3.6.20170627 is the latest version available based on your source(s).
+00:35:01 [app-prereq] MaintainCadDb v11.2.0.12 is the latest version available based on your source(s).
+00:35:01 [app-prereq] cad_db_utility v11.2.0.484 is the latest version available based on your source(s).
+00:35:01 [app-prereq] 
+00:35:01 [app-prereq] Chocolatey upgraded 0/11 packages. 
+00:35:01 [app-prereq]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+00:35:01 [app-draft] === Generate onboarding draft on INHACKATHONSRV ===
+00:35:04 [app-draft] Found 26 item(s) in C:\Program Files\Intergraph\sql\upgrade on INHACKATHONSRV.
+00:35:04 [app-draft] Reading the latest SchemaHistory record from hackdb2509 on INWIN2025DBSRV ...
+00:35:04 [app-draft] Database deployed with version 10250900 (from dbo.SchemaHistory, 11/30/2026 07:05:44 +05:30).
+00:35:04 [app-draft] No upgrade hops identified.
+00:35:04 [app-draft] WARNING: The database version '10250900' is not a dotted version number, so the upgrade path could not be determined.
+00:35:04 [app-draft] Draft saved: C:\TestProject\DatabaseImportWorkbench-local\App_Data\drafts\onboarding-draft-hackdb2509-20261202-003504.md

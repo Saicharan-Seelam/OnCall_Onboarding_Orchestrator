@@ -1,0 +1,17 @@
+00:29:33 [app-dotnet] === .NET installation on INHACKATHONSRV ===
+00:29:54 [app-dotnet] > C:\OnCall_Setup\_CommonSetup\release\scripts\InstallDotNet.ps1
+00:29:54 [app-dotnet] Starting .NET 10.0.15 installations...
+00:29:54 [app-dotnet] Starting .NET 10.0.15 installations...
+00:30:13 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+00:30:13 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+00:30:16 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+00:30:16 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+00:30:24 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+00:30:24 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+00:30:27 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+00:30:27 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+00:30:27 [app-dotnet] 
+00:30:27 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+00:30:27 [app-dotnet] 
+00:30:27 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+00:32:38 [app-dotnet] FAILED: Processing data from remote server INHACKATHONSRV failed with the following error message: The I/O operation has been aborted because of either a thread exit or an application request. For more information, see the about_Remote_Troubleshooting Help topic.

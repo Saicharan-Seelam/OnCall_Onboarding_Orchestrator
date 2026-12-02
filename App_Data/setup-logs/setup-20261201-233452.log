@@ -1,0 +1,2 @@
+23:34:52 [app-dotnet] === .NET installation on INHACKATHONSRV ===
+23:34:53 [app-dotnet] FAILED: Cannot bind argument to parameter 'String' because it is an empty string.

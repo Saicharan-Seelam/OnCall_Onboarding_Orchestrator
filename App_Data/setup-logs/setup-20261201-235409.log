@@ -1,0 +1,376 @@
+23:54:09 [app-dotnet] === .NET installation on INHACKATHONSRV ===
+23:54:11 [app-dotnet] > C:\OnCall_Setup\_CommonSetup\release\scripts\InstallDotNet.ps1
+23:54:12 [app-dotnet] Starting .NET 10.0.15 installations...
+23:54:12 [app-dotnet] Starting .NET 10.0.15 installations...
+23:54:34 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+23:54:34 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+23:54:46 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+23:54:46 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+23:55:07 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+23:55:07 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+23:55:08 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+23:55:08 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+23:55:08 [app-dotnet] 
+23:55:08 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+23:55:08 [app-dotnet] 
+23:55:08 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+23:59:03 [app-dotnet] - .NET Framework 4.8.1 installed successfully. Reboot required.
+23:59:03 [app-dotnet] - .NET Framework 4.8.1 installed successfully. Reboot required.
+23:59:03 [app-dotnet] 
+23:59:03 [app-dotnet] .NET Framework and Core installations completed successfully
+23:59:03 [app-dotnet] 
+23:59:03 [app-dotnet] .NET Framework and Core installations completed successfully
+23:59:04 [app-choco] === Chocolatey installation on INHACKATHONSRV ===
+23:59:08 [app-choco] Forcing web requests to allow TLS v1.2 (Required for requests to Chocolatey.org)
+23:59:08 [app-choco] Forcing web requests to allow TLS v1.2 (Required for requests to Chocolatey.org)
+23:59:08 [app-choco] Getting latest version of the Chocolatey package for download.
+23:59:08 [app-choco] Getting latest version of the Chocolatey package for download.
+23:59:08 [app-choco] Not using proxy.
+23:59:08 [app-choco] Not using proxy.
+23:59:08 [app-choco] Getting Chocolatey from https://community.chocolatey.org/api/v2/package/chocolatey/2.7.5.
+23:59:08 [app-choco] Getting Chocolatey from https://community.chocolatey.org/api/v2/package/chocolatey/2.7.5.
+23:59:08 [app-choco] Downloading https://community.chocolatey.org/api/v2/package/chocolatey/2.7.5 to C:\Users\btsukuma\AppData\Local\Temp\chocolatey\chocoInstall\chocolatey.zip
+23:59:08 [app-choco] Downloading https://community.chocolatey.org/api/v2/package/chocolatey/2.7.5 to C:\Users\btsukuma\AppData\Local\Temp\chocolatey\chocoInstall\chocolatey.zip
+23:59:08 [app-choco] Not using proxy.
+23:59:08 [app-choco] Not using proxy.
+23:59:09 [app-choco] Extracting C:\Users\btsukuma\AppData\Local\Temp\chocolatey\chocoInstall\chocolatey.zip to C:\Users\btsukuma\AppData\Local\Temp\chocolatey\chocoInstall
+23:59:09 [app-choco] Extracting C:\Users\btsukuma\AppData\Local\Temp\chocolatey\chocoInstall\chocolatey.zip to C:\Users\btsukuma\AppData\Local\Temp\chocolatey\chocoInstall
+23:59:11 [app-choco] Installing Chocolatey on the local machine
+23:59:11 [app-choco] Installing Chocolatey on the local machine
+23:59:13 [app-choco] Creating ChocolateyInstall as an environment variable (targeting 'Machine') 
+23:59:13 [app-choco]   Setting ChocolateyInstall to 'C:\ProgramData\chocolatey'
+23:59:13 [app-choco] WARNING: It's very likely you will need to close and reopen your shell 
+23:59:13 [app-choco]   before you can use choco.
+23:59:13 [app-choco] WARNING: It's very likely you will need to close and reopen your shell 
+23:59:13 [app-choco]   before you can use choco.
+23:59:14 [app-choco] Restricting write permissions to Administrators
+23:59:14 [app-choco] We are setting up the Chocolatey package repository.
+23:59:14 [app-choco] The packages themselves go to 'C:\ProgramData\chocolatey\lib'
+23:59:14 [app-choco]   (i.e. C:\ProgramData\chocolatey\lib\yourPackageName).
+23:59:14 [app-choco] A shim file for the command line goes to 'C:\ProgramData\chocolatey\bin'
+23:59:14 [app-choco]   and points to an executable in 'C:\ProgramData\chocolatey\lib\yourPackageName'.
+23:59:14 [app-choco] 
+23:59:14 [app-choco] Creating Chocolatey CLI folders if they do not already exist.
+23:59:14 [app-choco] 
+23:59:14 [app-choco] chocolatey.nupkg file not installed in lib.
+23:59:14 [app-choco]  Attempting to locate it from bootstrapper.
+23:59:14 [app-choco] PATH environment variable does not have C:\ProgramData\chocolatey\bin in it. Adding...
+23:59:14 [app-choco] Not setting tab completion: Profile variable ($profile) resulted in an empty string.
+23:59:20 [app-choco] Chocolatey CLI (choco.exe) is now ready.
+23:59:20 [app-choco] You can call choco from anywhere, command line or PowerShell by typing choco.
+23:59:20 [app-choco] Run choco /? for a list of functions.
+23:59:20 [app-choco] You may need to shut down and restart PowerShell and/or consoles
+23:59:20 [app-choco]  first prior to using choco.
+23:59:20 [app-choco] Ensuring Chocolatey commands are on the path
+23:59:20 [app-choco] Ensuring Chocolatey commands are on the path
+23:59:20 [app-choco] Ensuring chocolatey.nupkg is in the lib folder
+23:59:20 [app-choco] Ensuring chocolatey.nupkg is in the lib folder
+23:59:20 [app-firewall] === Turn off Windows Firewall on INHACKATHONSRV ===
+23:59:26 [app-firewall] Firewall profile Domain: Enabled=False
+23:59:26 [app-firewall] Firewall profile Private: Enabled=False
+23:59:26 [app-firewall] Firewall profile Public: Enabled=False
+23:59:26 [app-prereq] === OnCall prerequisite installation on INHACKATHONSRV ===
+23:59:27 [app-prereq] > C:\OnCall_Setup\Delivery\Setup.ps1
+23:59:28 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+23:59:28 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+23:59:30 [app-prereq] Chocolatey v2.7.5
+23:59:30 [app-prereq] 3 validations performed. 2 success(es), 1 warning(s), and 0 error(s).
+23:59:30 [app-prereq] 
+23:59:30 [app-prereq] Validation Warnings:
+23:59:30 [app-prereq]  - A pending system reboot request has been detected, however, this is
+23:59:30 [app-prereq]    being ignored due to the current command 'feature' being used.
+23:59:30 [app-prereq]    It is recommended that you reboot at your earliest convenience.
+23:59:30 [app-prereq] 
+23:59:30 [app-prereq] Enabled stopOnFirstPackageFailure
+23:59:31 [app-prereq] Chocolatey v2.7.5
+23:59:31 [app-prereq] 3 validations performed. 2 success(es), 1 warning(s), and 0 error(s).
+23:59:31 [app-prereq] 
+23:59:31 [app-prereq] Validation Warnings:
+23:59:31 [app-prereq]  - A pending system reboot request has been detected, however, this is
+23:59:31 [app-prereq]    being ignored due to the current Chocolatey configuration.  If you
+23:59:31 [app-prereq]    want to halt when this occurs, then either set the global feature
+23:59:31 [app-prereq]    using:
+23:59:31 [app-prereq]      choco feature enable --name="exitOnRebootDetected"
+23:59:31 [app-prereq]    or pass the option --exit-when-reboot-detected.
+23:59:31 [app-prereq] 
+23:59:31 [app-prereq] Upgrading the following packages:
+23:59:31 [app-prereq] cadglobalconfig;ism;ismadmin;oncall.iis.install;OnCall.iwaserver;sqlsysclrtypes;UrlRewrite;vcredist140;webdeploy;cad_db_utility;maintaincaddb
+23:59:31 [app-prereq] By upgrading, you accept licenses for the packages.
+23:59:32 [app-prereq] cadglobalconfig is not installed. Installing...
+23:59:34 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+23:59:34 [app-prereq] 
+23:59:34 [app-prereq] cadglobalconfig v0.0.3
+23:59:34 [app-prereq] cadglobalconfig package files upgrade completed. Performing other installation steps.
+23:59:36 [app-prereq] C:\ProgramData\Intergraph\Cad
+23:59:36 [app-prereq]  The upgrade of cadglobalconfig was successful.
+23:59:36 [app-prereq]   Software install location not explicitly set, it could be in package or
+23:59:36 [app-prereq]   default install location of installer.
+23:59:36 [app-prereq] ism is not installed. Installing...
+23:59:36 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+23:59:36 [app-prereq] 
+23:59:36 [app-prereq] cadinstall.extension v1.0.1
+23:59:36 [app-prereq] cadinstall.extension package files upgrade completed. Performing other installation steps.
+23:59:38 [app-prereq]  Installed/updated cadinstall extensions.
+23:59:38 [app-prereq]  The upgrade of cadinstall.extension was successful.
+23:59:38 [app-prereq]   Deployed to 'C:\ProgramData\Chocolatey\extensions\cadinstall'
+23:59:38 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+23:59:39 [app-prereq] 
+23:59:39 [app-prereq] OnCall.Strings.Local v11.2.0.802
+23:59:39 [app-prereq] OnCall.Strings.Local package files upgrade completed. Performing other installation steps.
+23:59:40 [app-prereq] Extracting C:\ProgramData\Chocolatey\lib\OnCall.Strings.Local\tools\..\OnCall.Strings.Local\OnCall.Strings.Local.Install.zip to C:\ProgramData\Intergraph\Cad\Strings...
+23:59:43 [app-prereq] C:\ProgramData\Intergraph\Cad\Strings
+23:59:43 [app-prereq]  The upgrade of OnCall.Strings.Local was successful.
+23:59:43 [app-prereq]   Deployed to 'C:\ProgramData\Intergraph\Cad\Strings'
+23:59:43 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+23:59:43 [app-prereq] 
+23:59:43 [app-prereq] sqlsysclrtypes v11.2.5058.2
+23:59:43 [app-prereq] sqlsysclrtypes package files upgrade completed. Performing other installation steps.
+23:59:43 [app-prereq] Installing sqlsysclrtypes...
+23:59:45 [app-prereq] sqlsysclrtypes has been installed.
+23:59:45 [app-prereq]   sqlsysclrtypes may be able to be automatically uninstalled.
+23:59:45 [app-prereq]  The upgrade of sqlsysclrtypes was successful.
+23:59:45 [app-prereq]   Software installed as 'msi', install location is likely default.
+23:59:45 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+23:59:49 [app-prereq] 
+23:59:49 [app-prereq] ISM v11.2.0.606
+23:59:49 [app-prereq] ISM package files upgrade completed. Performing other installation steps.
+23:59:49 [app-prereq] Checking C:\ProgramData\Intergraph\Cad\cad-global.json.config for message bus settings.
+23:59:49 [app-prereq] ISM and ISMAdmin require a C:\ProgramData\Intergraph\Cad\cad-global.json.config to be defined.
+23:59:49 [app-prereq] Both the MESSAGE_BUS_CONN_STRING and MESSAGE_BUS_PASSWORD must be defined.
+23:59:49 [app-prereq] Installing ISM Service
+23:59:49 [app-prereq] Microsoft (R) .NET Framework Installation utility Version 4.8.4161.0
+23:59:49 [app-prereq] Copyright (C) Microsoft Corporation.  All rights reserved.
+23:59:49 [app-prereq] 
+23:59:49 [app-prereq] 
+23:59:49 [app-prereq] Running a transacted installation.
+23:59:49 [app-prereq] 
+23:59:49 [app-prereq] Beginning the Install phase of the installation.
+23:59:49 [app-prereq] See the contents of the log file for the C:\Program Files\Intergraph\ISM\ism.exe assembly's progress.
+23:59:49 [app-prereq] The file is located at C:\Program Files\Intergraph\ISM\ism.InstallLog.
+23:59:49 [app-prereq] Installing assembly 'C:\Program Files\Intergraph\ISM\ism.exe'.
+23:59:49 [app-prereq] Affected parameters are:
+23:59:49 [app-prereq]    logtoconsole = 
+23:59:49 [app-prereq]    assemblypath = C:\Program Files\Intergraph\ISM\ism.exe
+23:59:49 [app-prereq]    logfile = C:\Program Files\Intergraph\ISM\ism.InstallLog
+23:59:49 [app-prereq] Installing service ISM...
+23:59:49 [app-prereq] Service ISM has been successfully installed.
+23:59:50 [app-prereq] 
+23:59:50 [app-prereq] The Install phase completed successfully, and the Commit phase is beginning.
+23:59:50 [app-prereq] See the contents of the log file for the C:\Program Files\Intergraph\ISM\ism.exe assembly's progress.
+23:59:50 [app-prereq] The file is located at C:\Program Files\Intergraph\ISM\ism.InstallLog.
+23:59:50 [app-prereq] Committing assembly 'C:\Program Files\Intergraph\ISM\ism.exe'.
+23:59:50 [app-prereq] Affected parameters are:
+23:59:50 [app-prereq]    logtoconsole = 
+23:59:50 [app-prereq]    assemblypath = C:\Program Files\Intergraph\ISM\ism.exe
+23:59:50 [app-prereq]    logfile = C:\Program Files\Intergraph\ISM\ism.InstallLog
+23:59:50 [app-prereq] 
+23:59:50 [app-prereq] The Commit phase completed successfully.
+23:59:50 [app-prereq] 
+23:59:50 [app-prereq] The transacted install has completed.
+23:59:50 [app-prereq] [SC] ChangeServiceConfig2 SUCCESS
+23:59:54 [app-prereq]  ShimGen has successfully created a shim for ism.exe
+23:59:54 [app-prereq]  ShimGen has successfully created a shim for ISMTestApp.exe
+23:59:54 [app-prereq]  The upgrade of ISM was successful.
+23:59:54 [app-prereq]   Software install location not explicitly set, it could be in package or
+23:59:54 [app-prereq]   default install location of installer.
+23:59:54 [app-prereq] ismadmin is not installed. Installing...
+23:59:54 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+00:00:03 [app-prereq] 
+00:00:03 [app-prereq] ismadmin v11.2.0.55
+00:00:03 [app-prereq] ismadmin package files upgrade completed. Performing other installation steps.
+00:00:03 [app-prereq] Checking C:\ProgramData\Intergraph\Cad\cad-global.json.config for message bus settings.
+00:00:03 [app-prereq] ISM and ISMAdmin require a C:\ProgramData\Intergraph\Cad\cad-global.json.config to be defined.
+00:00:03 [app-prereq] Both the MESSAGE_BUS_CONN_STRING and MESSAGE_BUS_PASSWORD must be defined.
+00:00:23 [app-prereq]  The upgrade of ismadmin was successful.
+00:00:23 [app-prereq]   Software install location not explicitly set, it could be in package or
+00:00:23 [app-prereq]   default install location of installer.
+00:00:24 [app-prereq] oncall.iis.install is not installed. Installing...
+00:00:24 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+00:00:25 [app-prereq] 
+00:00:25 [app-prereq] oncall.iis.install v1.0.1
+00:00:25 [app-prereq] oncall.iis.install package files upgrade completed. Performing other installation steps.
+00:00:25 [app-prereq] C:\ProgramData\Intergraph\Cad\chocolatey
+00:00:25 [app-prereq] WARNING: Making sure required IIS features are enabled. This may take a while...
+00:00:25 [app-prereq] 
+00:00:25 [app-prereq] Progress: 0% - 
+00:00:30 [app-prereq] Checking if IIS-WebServerRole is enabled...
+00:00:30 [app-prereq] Enabling IIS Feature: IIS-WebServerRole. Please wait...
+00:01:13 [app-prereq] 
+00:01:13 [app-prereq] Progress: 3% - 
+00:01:14 [app-prereq] Checking if IIS-WebServer is enabled...
+00:01:14 [app-prereq] Skipping IIS-WebServer since it is already enabled.
+00:01:14 [app-prereq] 
+00:01:14 [app-prereq] Progress: 5% - 
+00:01:15 [app-prereq] Checking if IIS-CommonHttpFeatures is enabled...
+00:01:15 [app-prereq] Skipping IIS-CommonHttpFeatures since it is already enabled.
+00:01:15 [app-prereq] 
+00:01:15 [app-prereq] Progress: 8% - 
+00:01:17 [app-prereq] Checking if IIS-Security is enabled...
+00:01:17 [app-prereq] Skipping IIS-Security since it is already enabled.
+00:01:17 [app-prereq] 
+00:01:17 [app-prereq] Progress: 10% - 
+00:01:18 [app-prereq] Checking if IIS-RequestFiltering is enabled...
+00:01:18 [app-prereq] Skipping IIS-RequestFiltering since it is already enabled.
+00:01:18 [app-prereq] 
+00:01:18 [app-prereq] Progress: 13% - 
+00:01:20 [app-prereq] Checking if IIS-StaticContent is enabled...
+00:01:20 [app-prereq] Skipping IIS-StaticContent since it is already enabled.
+00:01:20 [app-prereq] 
+00:01:20 [app-prereq] Progress: 15% - 
+00:01:21 [app-prereq] Checking if IIS-DefaultDocument is enabled...
+00:01:21 [app-prereq] Skipping IIS-DefaultDocument since it is already enabled.
+00:01:21 [app-prereq] 
+00:01:21 [app-prereq] Progress: 18% - 
+00:01:22 [app-prereq] Checking if IIS-DirectoryBrowsing is enabled...
+00:01:22 [app-prereq] Skipping IIS-DirectoryBrowsing since it is already enabled.
+00:01:22 [app-prereq] 
+00:01:22 [app-prereq] Progress: 21% - 
+00:01:23 [app-prereq] Checking if IIS-HttpErrors is enabled...
+00:01:23 [app-prereq] Skipping IIS-HttpErrors since it is already enabled.
+00:01:23 [app-prereq] 
+00:01:23 [app-prereq] Progress: 23% - 
+00:01:24 [app-prereq] Checking if IIS-HttpRedirect is enabled...
+00:01:24 [app-prereq] Enabling IIS Feature: IIS-HttpRedirect. Please wait...
+00:01:48 [app-prereq] 
+00:01:48 [app-prereq] Progress: 26% - 
+00:01:49 [app-prereq] Checking if IIS-ApplicationDevelopment is enabled...
+00:01:49 [app-prereq] Skipping IIS-ApplicationDevelopment since it is already enabled.
+00:01:49 [app-prereq] 
+00:01:49 [app-prereq] Progress: 28% - 
+00:01:50 [app-prereq] Checking if IIS-WebSockets is enabled...
+00:01:50 [app-prereq] Enabling IIS Feature: IIS-WebSockets. Please wait...
+00:02:11 [app-prereq] 
+00:02:11 [app-prereq] Progress: 31% - 
+00:02:12 [app-prereq] Checking if IIS-ApplicationInit is enabled...
+00:02:12 [app-prereq] Enabling IIS Feature: IIS-ApplicationInit. Please wait...
+00:02:33 [app-prereq] 
+00:02:33 [app-prereq] Progress: 33% - 
+00:02:35 [app-prereq] Checking if NetFx4 is enabled...
+00:02:35 [app-prereq] Skipping NetFx4 since it is already enabled.
+00:02:35 [app-prereq] 
+00:02:35 [app-prereq] Progress: 36% - 
+00:02:36 [app-prereq] Checking if NetFx4Extended-ASPNET45 is enabled...
+00:02:36 [app-prereq] Enabling IIS Feature: NetFx4Extended-ASPNET45. Please wait...
+00:02:51 [app-prereq] 
+00:02:51 [app-prereq] Progress: 38% - 
+00:02:52 [app-prereq] Checking if NetFx4ServerFeatures is enabled...
+00:02:52 [app-prereq] Skipping NetFx4ServerFeatures since it is already enabled.
+00:02:52 [app-prereq] 
+00:02:52 [app-prereq] Progress: 41% - 
+00:02:53 [app-prereq] Checking if IIS-NetFxExtensibility45 is enabled...
+00:02:53 [app-prereq] Enabling IIS Feature: IIS-NetFxExtensibility45. Please wait...
+00:03:15 [app-prereq] 
+00:03:15 [app-prereq] Progress: 44% - 
+00:03:16 [app-prereq] Checking if IIS-ISAPIExtensions is enabled...
+00:03:16 [app-prereq] Enabling IIS Feature: IIS-ISAPIExtensions. Please wait...
+00:03:36 [app-prereq] 
+00:03:36 [app-prereq] Progress: 46% - 
+00:03:37 [app-prereq] Checking if IIS-ISAPIFilter is enabled...
+00:03:37 [app-prereq] Enabling IIS Feature: IIS-ISAPIFilter. Please wait...
+00:03:58 [app-prereq] 
+00:03:58 [app-prereq] Progress: 49% - 
+00:03:59 [app-prereq] Checking if IIS-ASPNET45 is enabled...
+00:03:59 [app-prereq] Enabling IIS Feature: IIS-ASPNET45. Please wait...
+00:04:18 [app-prereq] 
+00:04:18 [app-prereq] Progress: 51% - 
+00:04:19 [app-prereq] Checking if IIS-ASP is enabled...
+00:04:19 [app-prereq] Enabling IIS Feature: IIS-ASP. Please wait...
+00:04:41 [app-prereq] 
+00:04:41 [app-prereq] Progress: 54% - 
+00:04:42 [app-prereq] Checking if IIS-ServerSideIncludes is enabled...
+00:04:42 [app-prereq] Enabling IIS Feature: IIS-ServerSideIncludes. Please wait...
+00:05:02 [app-prereq] 
+00:05:02 [app-prereq] Progress: 56% - 
+00:05:03 [app-prereq] Checking if IIS-HealthAndDiagnostics is enabled...
+00:05:03 [app-prereq] Skipping IIS-HealthAndDiagnostics since it is already enabled.
+00:05:03 [app-prereq] 
+00:05:03 [app-prereq] Progress: 59% - 
+00:05:04 [app-prereq] Checking if IIS-HttpLogging is enabled...
+00:05:04 [app-prereq] Skipping IIS-HttpLogging since it is already enabled.
+00:05:04 [app-prereq] 
+00:05:04 [app-prereq] Progress: 62% - 
+00:05:06 [app-prereq] Checking if IIS-RequestMonitor is enabled...
+00:05:06 [app-prereq] Enabling IIS Feature: IIS-RequestMonitor. Please wait...
+00:05:27 [app-prereq] 
+00:05:27 [app-prereq] Progress: 64% - 
+00:05:29 [app-prereq] Checking if IIS-BasicAuthentication is enabled...
+00:05:29 [app-prereq] Enabling IIS Feature: IIS-BasicAuthentication. Please wait...
+00:05:47 [app-prereq] 
+00:05:47 [app-prereq] Progress: 67% - 
+00:05:48 [app-prereq] Checking if IIS-WindowsAuthentication is enabled...
+00:05:48 [app-prereq] Enabling IIS Feature: IIS-WindowsAuthentication. Please wait...
+00:06:08 [app-prereq] 
+00:06:08 [app-prereq] Progress: 69% - 
+00:06:09 [app-prereq] Checking if IIS-DigestAuthentication is enabled...
+00:06:09 [app-prereq] Enabling IIS Feature: IIS-DigestAuthentication. Please wait...
+00:06:29 [app-prereq] 
+00:06:29 [app-prereq] Progress: 72% - 
+00:06:30 [app-prereq] Checking if IIS-ClientCertificateMappingAuthentication is enabled...
+00:06:30 [app-prereq] Enabling IIS Feature: IIS-ClientCertificateMappingAuthentication. Please wait...
+00:06:50 [app-prereq] 
+00:06:50 [app-prereq] Progress: 74% - 
+00:06:51 [app-prereq] Checking if IIS-IISCertificateMappingAuthentication is enabled...
+00:06:51 [app-prereq] Enabling IIS Feature: IIS-IISCertificateMappingAuthentication. Please wait...
+00:07:10 [app-prereq] 
+00:07:10 [app-prereq] Progress: 77% - 
+00:07:11 [app-prereq] Checking if IIS-URLAuthorization is enabled...
+00:07:11 [app-prereq] Enabling IIS Feature: IIS-URLAuthorization. Please wait...
+00:07:31 [app-prereq] 
+00:07:31 [app-prereq] Progress: 79% - 
+00:07:31 [app-prereq] Checking if IIS-IPSecurity is enabled...
+00:07:31 [app-prereq] Enabling IIS Feature: IIS-IPSecurity. Please wait...
+00:07:51 [app-prereq] 
+00:07:51 [app-prereq] Progress: 82% - 
+00:07:51 [app-prereq] Checking if IIS-Performance is enabled...
+00:07:51 [app-prereq] Skipping IIS-Performance since it is already enabled.
+00:07:51 [app-prereq] 
+00:07:51 [app-prereq] Progress: 85% - 
+00:07:53 [app-prereq] Checking if IIS-HttpCompressionStatic is enabled...
+00:07:53 [app-prereq] Skipping IIS-HttpCompressionStatic since it is already enabled.
+00:07:53 [app-prereq] 
+00:07:53 [app-prereq] Progress: 87% - 
+00:07:54 [app-prereq] Checking if IIS-WebServerManagementTools is enabled...
+00:07:54 [app-prereq] Skipping IIS-WebServerManagementTools since it is already enabled.
+00:07:54 [app-prereq] 
+00:07:54 [app-prereq] Progress: 90% - 
+00:07:55 [app-prereq] Checking if IIS-ManagementConsole is enabled...
+00:07:55 [app-prereq] Skipping IIS-ManagementConsole since it is already enabled.
+00:07:55 [app-prereq] 
+00:07:55 [app-prereq] Progress: 92% - 
+00:07:56 [app-prereq] Checking if IIS-ManagementScriptingTools is enabled...
+00:07:56 [app-prereq] Enabling IIS Feature: IIS-ManagementScriptingTools. Please wait...
+00:08:16 [app-prereq] 
+00:08:16 [app-prereq] Progress: 95% - 
+00:08:17 [app-prereq] Checking if IIS-IIS6ManagementCompatibility is enabled...
+00:08:17 [app-prereq] Enabling IIS Feature: IIS-IIS6ManagementCompatibility. Please wait...
+00:08:36 [app-prereq] 
+00:08:36 [app-prereq] Progress: 97% - 
+00:08:38 [app-prereq] Checking if IIS-Metabase is enabled...
+00:08:38 [app-prereq] Skipping IIS-Metabase since it is already enabled.
+00:08:38 [app-prereq] 
+00:08:38 [app-prereq] Installing URL Rewrite...
+00:08:38 [app-prereq] 
+00:08:38 [app-prereq] URL Rewrite installed.
+00:08:38 [app-prereq] 
+00:08:38 [app-prereq] Installing Application Request Routing...
+00:08:38 [app-prereq] 
+00:08:38 [app-prereq] Application Request Routing installed.
+00:08:38 [app-prereq] 
+00:08:38 [app-prereq] Enabling Application Request Routing webServer proxy...
+00:08:38 [app-prereq] ERROR: Exception calling "LoadFrom" with "1" argument(s): "Could not load file or assembly 'file:///C:\Windows\system32\inetsrv\Microsoft.Web.Administration.dll' or one of its dependencies. The system cannot find the file specified."
+00:08:38 [app-prereq] The upgrade of oncall.iis.install was NOT successful.
+00:08:38 [app-prereq] Error while running 'C:\ProgramData\Chocolatey\lib\oncall.iis.install\tools\chocolateyinstall.ps1'.
+00:08:38 [app-prereq]  See log for details.
+00:08:40 [app-prereq] oncall.iis.install not installed. An error occurred during installation:
+00:08:40 [app-prereq]  Stopping further execution as oncall.iis.install has failed upgrade.
+00:08:40 [app-prereq] oncall.iis.install package files upgrade failed with exit code -1. Performing other installation steps.
+00:08:40 [app-prereq] The upgrade of oncall.iis.install was NOT successful.
+00:08:40 [app-prereq] Error while running 'C:\ProgramData\Chocolatey\lib\oncall.iis.install\tools\chocolateyinstall.ps1'.
+00:08:40 [app-prereq]  See log for details.
+00:08:40 [app-prereq] oncall.iis.install not installed. An error occurred during installation:
+00:08:40 [app-prereq]  Stopping further execution as oncall.iis.install has failed upgrade.
+00:08:40 [app-prereq] 
+00:08:40 [app-prereq] Chocolatey upgraded 0/0 packages. 
+00:08:40 [app-prereq]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+00:08:40 [app-prereq] Stopping further execution as oncall.iis.install has failed upgrade.
+00:08:41 [app-prereq] FAILED: Setup.ps1 exited with code -1.

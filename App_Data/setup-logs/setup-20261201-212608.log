@@ -1,0 +1,361 @@
+21:26:08 [app-dotnet] === .NET installation on INOCTOCD111D ===
+21:26:10 [app-dotnet] > C:\OnCall_Setup\_CommonSetup\release\scripts\InstallDotNet.ps1
+21:26:10 [app-dotnet] Starting .NET 10.0.15 installations...
+21:26:10 [app-dotnet] Starting .NET 10.0.15 installations...
+21:26:12 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+21:26:12 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+21:26:15 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+21:26:15 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+21:26:18 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+21:26:18 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+21:26:19 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+21:26:19 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+21:26:19 [app-dotnet] 
+21:26:19 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+21:26:19 [app-dotnet] 
+21:26:19 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+21:26:39 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+21:26:39 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+21:26:39 [app-dotnet] 
+21:26:39 [app-dotnet] .NET Framework and Core installations completed successfully
+21:26:39 [app-dotnet] 
+21:26:39 [app-dotnet] .NET Framework and Core installations completed successfully
+21:26:40 [app-choco] === Chocolatey installation on INOCTOCD111D ===
+21:26:41 [app-choco] Chocolatey is already installed: C:\ProgramData\chocolatey\bin\choco.exe
+21:26:41 [app-firewall] === Turn off Windows Firewall on INOCTOCD111D ===
+21:26:44 [app-firewall] Firewall profile Domain: Enabled=False
+21:26:44 [app-firewall] Firewall profile Private: Enabled=False
+21:26:44 [app-firewall] Firewall profile Public: Enabled=False
+21:26:45 [app-prereq] === OnCall prerequisite installation on INOCTOCD111D ===
+21:26:47 [app-prereq] > C:\OnCall_Setup\Delivery\Setup.ps1
+21:26:48 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+21:26:48 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+21:26:49 [app-prereq] Chocolatey v2.7.5
+21:26:49 [app-prereq] Nothing to change. Config already set.
+21:26:50 [app-prereq] Chocolatey v2.7.5
+21:26:50 [app-prereq] Upgrading the following packages:
+21:26:50 [app-prereq] cadglobalconfig;ism;ismadmin;oncall.iis.install;OnCall.iwaserver;sqlsysclrtypes;UrlRewrite;vcredist140;webdeploy
+21:26:50 [app-prereq] By upgrading, you accept licenses for the packages.
+21:26:51 [app-prereq] cadglobalconfig v0.0.3 is the latest version available based on your source(s).
+21:26:51 [app-prereq] ISM v11.2.0.606 is the latest version available based on your source(s).
+21:26:51 [app-prereq] ismadmin v11.2.0.55 is the latest version available based on your source(s).
+21:26:51 [app-prereq] oncall.iis.install v1.0.1 is the latest version available based on your source(s).
+21:26:51 [app-prereq] OnCall.iwaserver v11.2.0.54 is the latest version available based on your source(s).
+21:26:51 [app-prereq] sqlsysclrtypes v11.2.5058.2 is the latest version available based on your source(s).
+21:26:51 [app-prereq] UrlRewrite v2.1.20171010 is the latest version available based on your source(s).
+21:26:51 [app-prereq] vcredist140 v14.38.33130 is the latest version available based on your source(s).
+21:26:51 [app-prereq] Webdeploy v3.6.20170627 is the latest version available based on your source(s).
+21:26:51 [app-prereq] 
+21:26:51 [app-prereq] Chocolatey upgraded 0/9 packages. 
+21:26:51 [app-prereq]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+21:26:51 [app-oncall] === OnCall installation on INOCTOCD111D ===
+21:26:53 [app-oncall] > C:\OnCall_Setup\Delivery\Setup.ps1
+21:26:54 [app-oncall] Enabling choco feature 'stopOnFirstPackageFailure'...
+21:26:54 [app-oncall] Enabling choco feature 'stopOnFirstPackageFailure'...
+21:26:55 [app-oncall] Chocolatey v2.7.5
+21:26:55 [app-oncall] Nothing to change. Config already set.
+21:26:56 [app-oncall] Chocolatey v2.7.5
+21:26:56 [app-oncall] Upgrading the following packages:
+21:26:56 [app-oncall] oncall.website;recommendunit;tracker;schedulerservice;cad_db_utility;cadbulkloader;cadinstall.extension;cfgparam;maintaincaddb;restfulcad;cadnotificationservice;informer.CoreServices;informer.ProviderModule;featureflagservice;devicenotification.coreservices;OnCallConnectEF;alertmodule;OnCall.PSModule;OnCall.CustomView;OutlookCalendarService;CalltakerConnectorTestbed;OnCall.identity;geomonitor;AniAliTestTool;oncall.webapi;oncall.realtime.webapi;OnCall.Strings;OnCall.Configuration;OnCall.Proxy;admincommandsmodule;adupdatemodule;configserver;dispatchcommandsservice;geomodule;infrastructuresupportservice;oncall.dispatch;oncall.infrastructure;InquiryService
+21:26:56 [app-oncall] By upgrading, you accept licenses for the packages.
+21:26:59 [app-oncall] OnCall.Website v11.2.0.579 is the latest version available based on your source(s).
+21:26:59 [app-oncall] recommendunit v11.2.0.567 is the latest version available based on your source(s).
+21:26:59 [app-oncall] Tracker v11.2.0.127 is the latest version available based on your source(s).
+21:26:59 [app-oncall] schedulerservice v11.2.0.697 is the latest version available based on your source(s).
+21:26:59 [app-oncall] cad_db_utility v11.2.0.484 is the latest version available based on your source(s).
+21:26:59 [app-oncall] cadbulkloader v11.2.0.623 is the latest version available based on your source(s).
+21:26:59 [app-oncall] cadinstall.extension v1.0.1 is the latest version available based on your source(s).
+21:26:59 [app-oncall] cfgparam v11.2.0.802 is the latest version available based on your source(s).
+21:26:59 [app-oncall] MaintainCadDb v11.2.0.12 is the latest version available based on your source(s).
+21:26:59 [app-oncall] RestfulCad v11.2.0.116 is the latest version available based on your source(s).
+21:26:59 [app-oncall] CadNotificationService v11.2.0.101 is the latest version available based on your source(s).
+21:26:59 [app-oncall] Informer.CoreServices v11.2.0.134 is the latest version available based on your source(s).
+21:26:59 [app-oncall] Informer.ProviderModule v11.2.0.134 is the latest version available based on your source(s).
+21:26:59 [app-oncall] featureflagservice v11.2.0.697 is the latest version available based on your source(s).
+21:26:59 [app-oncall] DeviceNotification.CoreServices v11.2.0.75 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCallConnectEF v11.2.0.69 is the latest version available based on your source(s).
+21:26:59 [app-oncall] AlertModule v11.2.0.575 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.PSModule v11.2.0.1 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.CustomView v11.2.0.6 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OutlookCalendarService v11.2.0.52 is the latest version available based on your source(s).
+21:26:59 [app-oncall] CalltakerConnectorTestbed v11.2.0.577 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.identity v11.2.0.588 is the latest version available based on your source(s).
+21:26:59 [app-oncall] geomonitor v11.2.0.52 is the latest version available based on your source(s).
+21:26:59 [app-oncall] AniAliTestTool v11.2.0.67 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.WebApi v11.2.0.548 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.RealTime.WebApi v11.2.0.560 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.Strings v11.2.0.802 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.Configuration v11.2.0.802 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.Proxy v11.2.0.579 is the latest version available based on your source(s).
+21:26:59 [app-oncall] AdminCommandsModule v11.2.0.444 is the latest version available based on your source(s).
+21:26:59 [app-oncall] AdUpdateModule v11.2.0.322 is the latest version available based on your source(s).
+21:26:59 [app-oncall] ConfigServer v11.2.0.322 is the latest version available based on your source(s).
+21:26:59 [app-oncall] DispatchCommandsService v11.2.0.677 is the latest version available based on your source(s).
+21:26:59 [app-oncall] GeoModule v11.2.0.320 is the latest version available based on your source(s).
+21:26:59 [app-oncall] InfrastructureSupportService v11.2.0.322 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.Dispatch v11.2.0.233 is the latest version available based on your source(s).
+21:26:59 [app-oncall] OnCall.Infrastructure v11.2.0.650 is the latest version available based on your source(s).
+21:26:59 [app-oncall] InquiryService v11.2.0.322 is the latest version available based on your source(s).
+21:26:59 [app-oncall] 
+21:26:59 [app-oncall] Chocolatey upgraded 0/38 packages. 
+21:26:59 [app-oncall]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+21:26:59 [app-oncall] 
+21:26:59 [app-oncall] Did you know the proceeds of Pro (and some proceeds from other
+21:26:59 [app-oncall]  licensed editions) go into bettering the community infrastructure?
+21:26:59 [app-oncall]  Your support ensures an active community, keeps Chocolatey tip-top,
+21:26:59 [app-oncall]  plus it nets you some awesome features!
+21:26:59 [app-oncall]  https://chocolatey.org/compare
+21:27:00 [app-ismconfig] === Copy the services files on INOCTOCD111D ===
+21:27:02 [app-ismconfig] > C:\OnCall_Setup\_CommonSetup\release\deliverables\OrganizeIsmConfigs.ps1
+21:27:02 [app-ismconfig] ISM Directory: 
+21:27:02 [app-ismconfig] ISM Directory: C:\ProgramData\Intergraph\Cad\ISM
+21:27:02 [app-ismconfig] C:\ProgramData\Intergraph\Cad\ISM
+21:27:02 [app-ismconfig] Package Install Directory: 
+21:27:02 [app-ismconfig] Package Install Directory: C:\Program Files\Intergraph
+21:27:02 [app-ismconfig] C:\Program Files\Intergraph
+21:27:02 [app-ismconfig] 
+21:27:02 [app-ismconfig] Copying ISM config files to C:\ProgramData\Intergraph\Cad\ISM...
+21:27:02 [app-ismconfig] 
+21:27:02 [app-ismconfig] Copying ISM config files to C:\ProgramData\Intergraph\Cad\ISM...
+21:27:02 [app-ismconfig] 
+21:27:02 [app-ismconfig] JSON files located in C:\ProgramData\Intergraph\Cad\ISM:
+21:27:02 [app-ismconfig] 
+21:27:02 [app-ismconfig] JSON files located in C:\ProgramData\Intergraph\Cad\ISM:
+21:27:02 [app-ismconfig] AdminCommandsModule-app.json
+21:27:02 [app-ismconfig] AdUpdateModule-app.json
+21:27:02 [app-ismconfig] alertmodule-app.json
+21:27:02 [app-ismconfig] cns-app.json
+21:27:02 [app-ismconfig] cnsSignalR-app.json
+21:27:02 [app-ismconfig] ConfigServer-app.json
+21:27:02 [app-ismconfig] CREClient-app.json
+21:27:02 [app-ismconfig] CREEditor-app.json
+21:27:02 [app-ismconfig] CREServer-app.json
+21:27:02 [app-ismconfig] DeviceNotificationCoreServices-app.json
+21:27:02 [app-ismconfig] DispatchCommandsService-app.json
+21:27:02 [app-ismconfig] featureflagservice-app.json
+21:27:02 [app-ismconfig] GeoModule-app.json
+21:27:02 [app-ismconfig] geomonitor-app.json
+21:27:02 [app-ismconfig] InformerCoreServices-app.json
+21:27:02 [app-ismconfig] InformerProviderModule-app.json
+21:27:02 [app-ismconfig] InfrastructureSupportService-app.json
+21:27:02 [app-ismconfig] InquiryService-app.json
+21:27:02 [app-ismconfig] ocef-app.json
+21:27:02 [app-ismconfig] OnCallDispatch-app.json
+21:27:02 [app-ismconfig] onCallIdentityServer-app.json
+21:27:02 [app-ismconfig] OnCallInfrastructure-app.json
+21:27:02 [app-ismconfig] OnCallProxy-app.json
+21:27:02 [app-ismconfig] onCallRealTimeWebApi-app.json
+21:27:02 [app-ismconfig] onCallWebApi-app.json
+21:27:02 [app-ismconfig] onCallWebsite-app.json
+21:27:02 [app-ismconfig] OutlookCalendarService-app.json
+21:27:02 [app-ismconfig] recommendUnitService-app.json
+21:27:02 [app-ismconfig] restapi-app.json
+21:27:02 [app-ismconfig] schedulerservice-app.json
+21:27:02 [app-ismconfig] ServiceAdmin-app.json
+21:27:02 [app-ismconfig] ServiceHandler-app.json
+21:27:02 [app-ismconfig] tracker-app.json
+21:27:02 [rabbit-install] === RabbitMQ installation on INOCTOCD111D ===
+21:27:05 [rabbit-install] > C:\OnCall_Setup\_CommonSetup\release\deliverables\Install-RabbitMQ.ps1
+21:27:05 [rabbit-install] Visual C++ runtime present (v14.38.33130.00)
+21:27:05 [rabbit-install] Erlang/OTP 27.3.4.17 already installed
+21:27:05 [rabbit-install] ERLANG_HOME = C:\Program Files\Erlang OTP
+21:27:05 [rabbit-install] ERLANG_SERVICE_MANAGER_PATH = C:\Program Files\Erlang OTP\erts-15.2.7.13\bin
+21:27:05 [rabbit-install] PATH += C:\Program Files\Erlang OTP\erts-15.2.7.13\bin
+21:27:05 [rabbit-install] Erlang/OTP 27.3.4.17, erts-15.2.7.13
+21:27:05 [rabbit-install] RABBITMQ_BASE = C:\ProgramData\RabbitMQ
+21:27:05 [rabbit-install] RABBITMQ_CONF_ENV_FILE = C:\ProgramData\RabbitMQ\rabbitmq-env-conf.bat
+21:27:05 [rabbit-install] RabbitMQ 4.2.9 already installed
+21:27:05 [rabbit-install] PATH += C:\Program Files\RabbitMQ Server\rabbitmq_server-4.2.9\sbin
+21:27:05 [rabbit-install] RabbitMQ 4.2.9 at C:\Program Files\RabbitMQ Server\rabbitmq_server-4.2.9
+21:27:05 [rabbit-install] Erlang cookie synchronised to C:\ProgramData\RabbitMQ\.erlang.cookie
+21:27:07 [rabbit-install] WARNING: Waiting for service 'RabbitMQ (RabbitMQ)' to stop...
+21:27:09 [rabbit-install] WARNING: Waiting for service 'RabbitMQ (RabbitMQ)' to stop...
+21:27:11 [rabbit-install] WARNING: Waiting for service 'RabbitMQ (RabbitMQ)' to stop...
+21:27:15 [rabbit-install] Enabling plugins on node rabbit@INOCTOCD111D:
+21:27:15 [rabbit-install] rabbitmq_management
+21:27:17 [rabbit-install] The following plugins have been configured:
+21:27:17 [rabbit-install]   rabbitmq_exchange_federation
+21:27:17 [rabbit-install]   rabbitmq_federation
+21:27:17 [rabbit-install]   rabbitmq_federation_common
+21:27:17 [rabbit-install]   rabbitmq_federation_management
+21:27:17 [rabbit-install]   rabbitmq_management
+21:27:17 [rabbit-install]   rabbitmq_management_agent
+21:27:17 [rabbit-install]   rabbitmq_queue_federation
+21:27:17 [rabbit-install]   rabbitmq_web_dispatch
+21:27:17 [rabbit-install] Applying plugin configuration to rabbit@INOCTOCD111D...
+21:27:17 [rabbit-install] Plugin configuration unchanged.
+21:27:17 [rabbit-install] 
+21:27:17 [rabbit-install] Installed Erlang/OTP 27.3.4.17 and RabbitMQ 4.2.9. RABBITMQ_BASE is C:\ProgramData\RabbitMQ
+21:27:17 [rabbit-install] WARNING: The machine PATH was changed. Open a new PowerShell session before running rabbitmqctl or 
+21:27:17 [rabbit-install] ConfigureRabbitMQ.ps1.
+21:27:17 [rabbit-config] === Configure RabbitMQ on INOCTOCD111D ===
+21:27:20 [rabbit-config] > C:\OnCall_Setup\_CommonSetup\release\deliverables\ConfigureRabbitMQ.ps1
+21:27:20 [rabbit-config] rabbitmq.conf already has the required settings, leaving it as it is
+21:27:20 [rabbit-config] ERLANG_HOME is C:\Program Files\Erlang OTP
+21:27:20 [rabbit-config] ERLANG_HOME is C:\Program Files\Erlang OTP
+21:27:20 [rabbit-config] Enabling RabbitMQ plugins...
+21:27:21 [rabbit-config] Starting node rabbit@INOCTOCD111D ...
+21:27:23 [rabbit-config] Enabling plugins on node rabbit@INOCTOCD111D:
+21:27:23 [rabbit-config] rabbitmq_management
+21:27:26 [rabbit-config] The following plugins have been configured:
+21:27:26 [rabbit-config]   rabbitmq_exchange_federation
+21:27:26 [rabbit-config]   rabbitmq_federation
+21:27:26 [rabbit-config]   rabbitmq_federation_common
+21:27:26 [rabbit-config]   rabbitmq_federation_management
+21:27:26 [rabbit-config]   rabbitmq_management
+21:27:26 [rabbit-config]   rabbitmq_management_agent
+21:27:26 [rabbit-config]   rabbitmq_queue_federation
+21:27:26 [rabbit-config]   rabbitmq_web_dispatch
+21:27:26 [rabbit-config] Applying plugin configuration to rabbit@INOCTOCD111D...
+21:27:26 [rabbit-config] Plugin configuration unchanged.
+21:27:27 [rabbit-config] Enabling plugins on node rabbit@INOCTOCD111D:
+21:27:27 [rabbit-config] rabbitmq_federation
+21:27:30 [rabbit-config] The following plugins have been configured:
+21:27:30 [rabbit-config]   rabbitmq_exchange_federation
+21:27:30 [rabbit-config]   rabbitmq_federation
+21:27:30 [rabbit-config]   rabbitmq_federation_common
+21:27:30 [rabbit-config]   rabbitmq_federation_management
+21:27:30 [rabbit-config]   rabbitmq_management
+21:27:30 [rabbit-config]   rabbitmq_management_agent
+21:27:30 [rabbit-config]   rabbitmq_queue_federation
+21:27:30 [rabbit-config]   rabbitmq_web_dispatch
+21:27:30 [rabbit-config] Applying plugin configuration to rabbit@INOCTOCD111D...
+21:27:30 [rabbit-config] Plugin configuration unchanged.
+21:27:31 [rabbit-config] Enabling plugins on node rabbit@INOCTOCD111D:
+21:27:31 [rabbit-config] rabbitmq_federation_management
+21:27:34 [rabbit-config] The following plugins have been configured:
+21:27:34 [rabbit-config]   rabbitmq_exchange_federation
+21:27:34 [rabbit-config]   rabbitmq_federation
+21:27:34 [rabbit-config]   rabbitmq_federation_common
+21:27:34 [rabbit-config]   rabbitmq_federation_management
+21:27:34 [rabbit-config]   rabbitmq_management
+21:27:34 [rabbit-config]   rabbitmq_management_agent
+21:27:34 [rabbit-config]   rabbitmq_queue_federation
+21:27:34 [rabbit-config]   rabbitmq_web_dispatch
+21:27:34 [rabbit-config] Applying plugin configuration to rabbit@INOCTOCD111D...
+21:27:34 [rabbit-config] Plugin configuration unchanged.
+21:27:35 [rabbit-config] Enabling all feature flags ...
+21:27:35 [rabbit-config] Configuring RabbitMQ...
+21:27:36 [rabbit-config] Starting node rabbit@INOCTOCD111D ...
+21:27:36 [rabbit-config] Attempting to delete RMQ user "guest"
+21:27:38 [rabbit-config] Deleting user "guest" ...
+21:27:40 [rabbit-config] Changing password for user "*****" ...
+21:27:42 [rabbit-config] Setting tags for user "*****" to [administrator] ...
+21:27:43 [rabbit-config] Adding vhost "cad-listen" ...
+21:27:45 [rabbit-config] Setting permissions for user "*****" in vhost "cad-listen" ...
+21:27:57 [rabbit-config] Setting memory threshold on rabbit@INOCTOCD111D to 0.5 ...
+21:28:00 [rabbit-config] WARNING: 
+21:28:00 [rabbit-config] IMPORTANT: The .erlang.cookie file has been copied to C:\OnCall_Setup\_CommonSetup\release\deliverables\.erlang.cookie.
+21:28:00 [rabbit-config]  For each machine that you want to (potentially) join to a cluster, copy the .erlang.cookie file to the machine besides
+21:28:00 [rabbit-config]  this script.
+21:28:01 [rabbit-config] Status of node rabbit@INOCTOCD111D ...
+21:28:01 [rabbit-config] Runtime
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] OS PID: 6440
+21:28:01 [rabbit-config] OS: Windows
+21:28:01 [rabbit-config] Uptime (seconds): 49
+21:28:01 [rabbit-config] Is under maintenance?: false
+21:28:01 [rabbit-config] RabbitMQ version: 4.2.9
+21:28:01 [rabbit-config] RabbitMQ release series support status: see https://www.rabbitmq.com/release-information
+21:28:01 [rabbit-config] Node name: rabbit@INOCTOCD111D
+21:28:01 [rabbit-config] Erlang configuration: Erlang/OTP 27 [erts-15.2.7.13] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit:ns]
+21:28:01 [rabbit-config] Crypto library: OpenSSL 3.5.5 27 Jan 2026
+21:28:01 [rabbit-config] Erlang processes: 424 used, 1048576 limit
+21:28:01 [rabbit-config] Scheduler run queue: 1
+21:28:01 [rabbit-config] Cluster heartbeat timeout (net_ticktime): 60
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Plugins
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Enabled plugin file: c:/ProgramData/RabbitMQ/enabled_plugins
+21:28:01 [rabbit-config] Enabled plugins:
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config]  * rabbitmq_federation_management
+21:28:01 [rabbit-config]  * rabbitmq_federation
+21:28:01 [rabbit-config]  * rabbitmq_exchange_federation
+21:28:01 [rabbit-config]  * rabbitmq_queue_federation
+21:28:01 [rabbit-config]  * rabbitmq_federation_common
+21:28:01 [rabbit-config]  * rabbitmq_management
+21:28:01 [rabbit-config]  * rabbitmq_management_agent
+21:28:01 [rabbit-config]  * rabbitmq_web_dispatch
+21:28:01 [rabbit-config]  * amqp_client
+21:28:01 [rabbit-config]  * cowboy
+21:28:01 [rabbit-config]  * oauth2_client
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Data directory
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Node data directory: c:/ProgramData/RabbitMQ/db/rabbit@INOCTOCD111D-mnesia
+21:28:01 [rabbit-config] Raft data directory: c:/ProgramData/RabbitMQ/db/rabbit@INOCTOCD111D-mnesia/quorum/rabbit@INOCTOCD111D
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Config files
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config]  * c:/ProgramData/RabbitMQ/advanced.config
+21:28:01 [rabbit-config]  * c:/ProgramData/RabbitMQ/rabbitmq.conf
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Log file(s)
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config]  * <stdout>
+21:28:01 [rabbit-config]  * c:/ProgramData/RabbitMQ/log/rabbit.log
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Alarms
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] (none)
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Tags
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] (none)
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Memory
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Total memory used: 0.0793 gb
+21:28:01 [rabbit-config] Calculation strategy: rss
+21:28:01 [rabbit-config] Memory high watermark setting: 0.5 of available memory, computed to: 8.5897 gb
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] other_proc: 0.03 gb (36.74 %)
+21:28:01 [rabbit-config] code: 0.0219 gb (26.82 %)
+21:28:01 [rabbit-config] other_system: 0.021 gb (25.76 %)
+21:28:01 [rabbit-config] other_ets: 0.0026 gb (3.2 %)
+21:28:01 [rabbit-config] binary: 0.0019 gb (2.37 %)
+21:28:01 [rabbit-config] metadata_store: 0.0011 gb (1.37 %)
+21:28:01 [rabbit-config] atom: 0.0011 gb (1.32 %)
+21:28:01 [rabbit-config] metrics: 0.0008 gb (1.03 %)
+21:28:01 [rabbit-config] plugins: 0.0006 gb (0.75 %)
+21:28:01 [rabbit-config] msg_index: 0.0003 gb (0.39 %)
+21:28:01 [rabbit-config] mgmt_db: 0.0001 gb (0.18 %)
+21:28:01 [rabbit-config] metadata_store_ets: 0.0 gb (0.05 %)
+21:28:01 [rabbit-config] quorum_ets: 0.0 gb (0.01 %)
+21:28:01 [rabbit-config] connection_other: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] quorum_queue_procs: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] quorum_queue_dlx_procs: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] stream_queue_procs: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] stream_queue_replica_reader_procs: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] mnesia: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] connection_readers: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] connection_writers: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] stream_queue_coordinator_procs: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] queue_procs: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] allocated_unused: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] reserved_unallocated: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] connection_channels: 0.0 gb (0.0 %)
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] File Descriptors
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Total: 0, limit: 65439
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Free Disk Space
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Low free disk space watermark: 0.05 gb
+21:28:01 [rabbit-config] Free disk space: 79.3003 gb
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Totals
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Connection count: 0
+21:28:01 [rabbit-config] Queue count: 0
+21:28:01 [rabbit-config] Virtual host count: 2
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Listeners
+21:28:01 [rabbit-config] 
+21:28:01 [rabbit-config] Interface: [::], port: 15672, protocol: http, purpose: HTTP API
+21:28:01 [rabbit-config] Interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+21:28:01 [rabbit-config] Interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+21:28:01 [rabbit-config] Interface: 0.0.0.0, port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+21:28:01 [rabbit-config] End configuring RabbitMQ. You may close this window

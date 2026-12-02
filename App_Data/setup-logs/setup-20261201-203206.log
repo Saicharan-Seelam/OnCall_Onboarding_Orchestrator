@@ -1,0 +1,553 @@
+20:32:06 [app-dotnet] === .NET installation on INOCTOCD111D ===
+20:32:08 [app-dotnet] > C:\OnCall_Setup\_CommonSetup\release\scripts\InstallDotNet.ps1
+20:32:08 [app-dotnet] Starting .NET 10.0.15 installations...
+20:32:08 [app-dotnet] Starting .NET 10.0.15 installations...
+20:32:10 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+20:32:10 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+20:32:12 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+20:32:12 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+20:32:14 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+20:32:14 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+20:32:15 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+20:32:15 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+20:32:15 [app-dotnet] 
+20:32:15 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+20:32:15 [app-dotnet] 
+20:32:15 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+20:32:35 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+20:32:35 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+20:32:35 [app-dotnet] 
+20:32:35 [app-dotnet] .NET Framework and Core installations completed successfully
+20:32:35 [app-dotnet] 
+20:32:35 [app-dotnet] .NET Framework and Core installations completed successfully
+20:32:36 [app-choco] === Chocolatey installation on INOCTOCD111D ===
+20:32:37 [app-choco] Chocolatey is already installed: C:\ProgramData\chocolatey\bin\choco.exe
+20:32:38 [app-firewall] === Turn off Windows Firewall on INOCTOCD111D ===
+20:32:40 [app-firewall] Firewall profile Domain: Enabled=False
+20:32:40 [app-firewall] Firewall profile Private: Enabled=False
+20:32:40 [app-firewall] Firewall profile Public: Enabled=False
+20:32:40 [app-prereq] === OnCall prerequisite installation on INOCTOCD111D ===
+20:32:43 [app-prereq] > C:\OnCall_Setup\Delivery\Setup.ps1
+20:32:44 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+20:32:44 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+20:32:45 [app-prereq] Chocolatey v2.7.5
+20:32:45 [app-prereq] Nothing to change. Config already set.
+20:32:46 [app-prereq] Chocolatey v2.7.5
+20:32:46 [app-prereq] Upgrading the following packages:
+20:32:46 [app-prereq] cadglobalconfig;ism;ismadmin;oncall.iis.install;OnCall.iwaserver;sqlsysclrtypes;UrlRewrite;vcredist140;webdeploy
+20:32:46 [app-prereq] By upgrading, you accept licenses for the packages.
+20:32:47 [app-prereq] cadglobalconfig v0.0.3 is the latest version available based on your source(s).
+20:32:47 [app-prereq] ISM v11.2.0.606 is the latest version available based on your source(s).
+20:32:47 [app-prereq] ismadmin v11.2.0.55 is the latest version available based on your source(s).
+20:32:47 [app-prereq] oncall.iis.install v1.0.1 is the latest version available based on your source(s).
+20:32:47 [app-prereq] 
+20:32:47 [app-prereq] You have OnCall.iwaserver v11.2.0.26 installed. Version 11.2.0.54 is available based on your source(s).
+20:32:50 [app-prereq] OnCall.iwaserver app pool stopped.
+20:32:55 [app-prereq] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+20:32:58 [app-prereq] 
+20:32:58 [app-prereq] OnCall.iwaserver v11.2.0.54
+20:32:58 [app-prereq] OnCall.iwaserver package files upgrade completed. Performing other installation steps.
+20:32:58 [app-prereq] WARNING: Making sure required IIS features are enabled. This may take a while...
+20:32:58 [app-prereq] 
+20:32:58 [app-prereq] Progress: 0% - 
+20:33:00 [app-prereq] Checking if IIS-WebServerRole is enabled...
+20:33:00 [app-prereq] Skipping IIS-WebServerRole since it is already enabled.
+20:33:00 [app-prereq] 
+20:33:00 [app-prereq] Progress: 3% - 
+20:33:02 [app-prereq] Checking if IIS-WebServer is enabled...
+20:33:02 [app-prereq] Skipping IIS-WebServer since it is already enabled.
+20:33:02 [app-prereq] 
+20:33:02 [app-prereq] Progress: 5% - 
+20:33:04 [app-prereq] Checking if IIS-CommonHttpFeatures is enabled...
+20:33:04 [app-prereq] Skipping IIS-CommonHttpFeatures since it is already enabled.
+20:33:04 [app-prereq] 
+20:33:04 [app-prereq] Progress: 8% - 
+20:33:06 [app-prereq] Checking if IIS-Security is enabled...
+20:33:06 [app-prereq] Skipping IIS-Security since it is already enabled.
+20:33:06 [app-prereq] 
+20:33:06 [app-prereq] Progress: 10% - 
+20:33:07 [app-prereq] Checking if IIS-RequestFiltering is enabled...
+20:33:07 [app-prereq] Skipping IIS-RequestFiltering since it is already enabled.
+20:33:07 [app-prereq] 
+20:33:07 [app-prereq] Progress: 13% - 
+20:33:10 [app-prereq] Checking if IIS-StaticContent is enabled...
+20:33:10 [app-prereq] Skipping IIS-StaticContent since it is already enabled.
+20:33:10 [app-prereq] 
+20:33:10 [app-prereq] Progress: 15% - 
+20:33:12 [app-prereq] Checking if IIS-DefaultDocument is enabled...
+20:33:12 [app-prereq] Skipping IIS-DefaultDocument since it is already enabled.
+20:33:12 [app-prereq] 
+20:33:12 [app-prereq] Progress: 18% - 
+20:33:14 [app-prereq] Checking if IIS-DirectoryBrowsing is enabled...
+20:33:14 [app-prereq] Skipping IIS-DirectoryBrowsing since it is already enabled.
+20:33:14 [app-prereq] 
+20:33:14 [app-prereq] Progress: 21% - 
+20:33:16 [app-prereq] Checking if IIS-HttpErrors is enabled...
+20:33:16 [app-prereq] Skipping IIS-HttpErrors since it is already enabled.
+20:33:16 [app-prereq] 
+20:33:16 [app-prereq] Progress: 23% - 
+20:33:17 [app-prereq] Checking if IIS-HttpRedirect is enabled...
+20:33:17 [app-prereq] Skipping IIS-HttpRedirect since it is already enabled.
+20:33:17 [app-prereq] 
+20:33:17 [app-prereq] Progress: 26% - 
+20:33:18 [app-prereq] Checking if IIS-ApplicationDevelopment is enabled...
+20:33:18 [app-prereq] Skipping IIS-ApplicationDevelopment since it is already enabled.
+20:33:18 [app-prereq] 
+20:33:18 [app-prereq] Progress: 28% - 
+20:33:20 [app-prereq] Checking if IIS-WebSockets is enabled...
+20:33:20 [app-prereq] Skipping IIS-WebSockets since it is already enabled.
+20:33:20 [app-prereq] 
+20:33:20 [app-prereq] Progress: 31% - 
+20:33:21 [app-prereq] Checking if IIS-ApplicationInit is enabled...
+20:33:21 [app-prereq] Skipping IIS-ApplicationInit since it is already enabled.
+20:33:21 [app-prereq] 
+20:33:21 [app-prereq] Progress: 33% - 
+20:33:23 [app-prereq] Checking if NetFx4 is enabled...
+20:33:23 [app-prereq] Skipping NetFx4 since it is already enabled.
+20:33:23 [app-prereq] 
+20:33:23 [app-prereq] Progress: 36% - 
+20:33:24 [app-prereq] Checking if NetFx4Extended-ASPNET45 is enabled...
+20:33:24 [app-prereq] Skipping NetFx4Extended-ASPNET45 since it is already enabled.
+20:33:24 [app-prereq] 
+20:33:24 [app-prereq] Progress: 38% - 
+20:33:25 [app-prereq] Checking if NetFx4ServerFeatures is enabled...
+20:33:25 [app-prereq] Skipping NetFx4ServerFeatures since it is already enabled.
+20:33:25 [app-prereq] 
+20:33:25 [app-prereq] Progress: 41% - 
+20:33:26 [app-prereq] Checking if IIS-NetFxExtensibility45 is enabled...
+20:33:26 [app-prereq] Skipping IIS-NetFxExtensibility45 since it is already enabled.
+20:33:26 [app-prereq] 
+20:33:26 [app-prereq] Progress: 44% - 
+20:33:28 [app-prereq] Checking if IIS-ISAPIExtensions is enabled...
+20:33:28 [app-prereq] Skipping IIS-ISAPIExtensions since it is already enabled.
+20:33:28 [app-prereq] 
+20:33:28 [app-prereq] Progress: 46% - 
+20:33:29 [app-prereq] Checking if IIS-ISAPIFilter is enabled...
+20:33:29 [app-prereq] Skipping IIS-ISAPIFilter since it is already enabled.
+20:33:29 [app-prereq] 
+20:33:29 [app-prereq] Progress: 49% - 
+20:33:31 [app-prereq] Checking if IIS-ASPNET45 is enabled...
+20:33:31 [app-prereq] Skipping IIS-ASPNET45 since it is already enabled.
+20:33:31 [app-prereq] 
+20:33:31 [app-prereq] Progress: 51% - 
+20:33:32 [app-prereq] Checking if IIS-ASP is enabled...
+20:33:32 [app-prereq] Skipping IIS-ASP since it is already enabled.
+20:33:32 [app-prereq] 
+20:33:32 [app-prereq] Progress: 54% - 
+20:33:34 [app-prereq] Checking if IIS-ServerSideIncludes is enabled...
+20:33:34 [app-prereq] Skipping IIS-ServerSideIncludes since it is already enabled.
+20:33:34 [app-prereq] 
+20:33:34 [app-prereq] Progress: 56% - 
+20:33:35 [app-prereq] Checking if IIS-HealthAndDiagnostics is enabled...
+20:33:35 [app-prereq] Skipping IIS-HealthAndDiagnostics since it is already enabled.
+20:33:35 [app-prereq] 
+20:33:35 [app-prereq] Progress: 59% - 
+20:33:36 [app-prereq] Checking if IIS-HttpLogging is enabled...
+20:33:36 [app-prereq] Skipping IIS-HttpLogging since it is already enabled.
+20:33:36 [app-prereq] 
+20:33:36 [app-prereq] Progress: 62% - 
+20:33:37 [app-prereq] Checking if IIS-RequestMonitor is enabled...
+20:33:37 [app-prereq] Skipping IIS-RequestMonitor since it is already enabled.
+20:33:37 [app-prereq] 
+20:33:37 [app-prereq] Progress: 64% - 
+20:33:39 [app-prereq] Checking if IIS-BasicAuthentication is enabled...
+20:33:39 [app-prereq] Skipping IIS-BasicAuthentication since it is already enabled.
+20:33:39 [app-prereq] 
+20:33:39 [app-prereq] Progress: 67% - 
+20:33:40 [app-prereq] Checking if IIS-WindowsAuthentication is enabled...
+20:33:40 [app-prereq] Skipping IIS-WindowsAuthentication since it is already enabled.
+20:33:40 [app-prereq] 
+20:33:40 [app-prereq] Progress: 69% - 
+20:33:41 [app-prereq] Checking if IIS-DigestAuthentication is enabled...
+20:33:41 [app-prereq] Skipping IIS-DigestAuthentication since it is already enabled.
+20:33:41 [app-prereq] 
+20:33:41 [app-prereq] Progress: 72% - 
+20:33:42 [app-prereq] Checking if IIS-ClientCertificateMappingAuthentication is enabled...
+20:33:42 [app-prereq] Skipping IIS-ClientCertificateMappingAuthentication since it is already enabled.
+20:33:42 [app-prereq] 
+20:33:42 [app-prereq] Progress: 74% - 
+20:33:44 [app-prereq] Checking if IIS-IISCertificateMappingAuthentication is enabled...
+20:33:44 [app-prereq] Skipping IIS-IISCertificateMappingAuthentication since it is already enabled.
+20:33:44 [app-prereq] 
+20:33:44 [app-prereq] Progress: 77% - 
+20:33:45 [app-prereq] Checking if IIS-URLAuthorization is enabled...
+20:33:45 [app-prereq] Skipping IIS-URLAuthorization since it is already enabled.
+20:33:45 [app-prereq] 
+20:33:45 [app-prereq] Progress: 79% - 
+20:33:47 [app-prereq] Checking if IIS-IPSecurity is enabled...
+20:33:47 [app-prereq] Skipping IIS-IPSecurity since it is already enabled.
+20:33:47 [app-prereq] 
+20:33:47 [app-prereq] Progress: 82% - 
+20:33:48 [app-prereq] Checking if IIS-Performance is enabled...
+20:33:48 [app-prereq] Skipping IIS-Performance since it is already enabled.
+20:33:48 [app-prereq] 
+20:33:48 [app-prereq] Progress: 85% - 
+20:33:49 [app-prereq] Checking if IIS-HttpCompressionStatic is enabled...
+20:33:49 [app-prereq] Skipping IIS-HttpCompressionStatic since it is already enabled.
+20:33:49 [app-prereq] 
+20:33:49 [app-prereq] Progress: 87% - 
+20:33:50 [app-prereq] Checking if IIS-WebServerManagementTools is enabled...
+20:33:50 [app-prereq] Skipping IIS-WebServerManagementTools since it is already enabled.
+20:33:50 [app-prereq] 
+20:33:50 [app-prereq] Progress: 90% - 
+20:33:51 [app-prereq] Checking if IIS-ManagementConsole is enabled...
+20:33:51 [app-prereq] Skipping IIS-ManagementConsole since it is already enabled.
+20:33:51 [app-prereq] 
+20:33:51 [app-prereq] Progress: 92% - 
+20:33:53 [app-prereq] Checking if IIS-ManagementScriptingTools is enabled...
+20:33:53 [app-prereq] Skipping IIS-ManagementScriptingTools since it is already enabled.
+20:33:53 [app-prereq] 
+20:33:53 [app-prereq] Progress: 95% - 
+20:33:54 [app-prereq] Checking if IIS-IIS6ManagementCompatibility is enabled...
+20:33:54 [app-prereq] Skipping IIS-IIS6ManagementCompatibility since it is already enabled.
+20:33:54 [app-prereq] 
+20:33:54 [app-prereq] Progress: 97% - 
+20:33:55 [app-prereq] Checking if IIS-Metabase is enabled...
+20:33:55 [app-prereq] Skipping IIS-Metabase since it is already enabled.
+20:33:55 [app-prereq] Setting up the application pool...
+20:33:56 [app-prereq] Microsoft.IIs.PowerShell.Framework.ConfigurationElement
+20:33:56 [app-prereq] OnCall.iwaserver app pool created.
+20:33:56 [app-prereq] Starting Web Deploy to install website...
+20:33:56 [app-prereq] SetParameters from:
+20:33:56 [app-prereq] "C:\ProgramData\chocolatey\lib\OnCall.iwaserver\tools\OnCall.IWAServer.SetParameters.xml"
+20:33:56 [app-prereq] You can change IIS Application Name, Physical path, connectionString
+20:33:56 [app-prereq] or other deploy parameters in the above file.
+20:33:56 [app-prereq] -------------------------------------------------------
+20:33:56 [app-prereq]  Start executing msdeploy.exe
+20:33:56 [app-prereq] -------------------------------------------------------
+20:33:56 [app-prereq]  "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe" -source:package='C:\ProgramData\chocolatey\lib\OnCall.iwaserver\tools\OnCall.IWAServer.zip' -dest:auto,includeAcls="False" -verb:sync -disableLink:AppPoolExtension -disableLink:ContentExtension -disableLink:CertificateExtension -setParamFile:"C:\ProgramData\chocolatey\lib\OnCall.iwaserver\tools\OnCall.IWAServer.SetParameters.xml" 
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\App.config).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\appsettings.Development.json).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\appsettings.json).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\AuditHandlerRemote.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\BaseApplication.Interfaces.Core.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\BaseApplication.Interfaces.Core.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadBase.Api.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadBase.Api.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadBase.Api.xml).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CADBase.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CADBase.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CADBase.xml).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadCommand.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadCommand.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadCommand.xml).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadCoreMessages.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadCoreMessages.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadCoreMessages.xml).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\CadCoreResources.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ConfigurationClient.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ConfigurationClient.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DashboardAccess.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DashboardAccess.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DataProtectionClient.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DataProtectionClient.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DataProtectionClient.xml).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DialogAccess.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DialogAccess.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\DomainServicesMessages.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\FeatureFlag.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\FeatureFlag.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\FeatureFlag.xml).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\FeatureFlagNet.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\FeatureFlagNet.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\FeatureFlagNet.xml).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\GetString.dll).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\GetString.pdb).
+20:33:58 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\GroupsRolesCommands.json).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\HaClient.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\HaClient.EntityFrameworkCore.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\HaClient.EntityFrameworkCore.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\HaClient.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\HaClientCommon.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\HaClientCommon.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\IPSLogging.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\IPSLogging.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\IPSLogging.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\IPSUtil.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\IPSUtil.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\IPSUtil.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerClient.Integrated.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerClient.Integrated.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerClient.Integrated.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerCore.Api.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerCore.Api.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerCore.Api.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerCore.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerCore.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerCore.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerNet.Rabbit.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerNet.Rabbit.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ListenerNet.Rabbit.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\log4net.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\log4net.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\log4net.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\log4netConfig.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\log4netConfig.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\log4netConfig.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\MessageBusClient.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\MessageBusClient.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Messages.Api.dll).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Messages.Api.pdb).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Messages.Api.xml).
+20:33:59 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Messages.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Messages.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Messages.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.AspNetCore.Cryptography.Internal.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.AspNetCore.Cryptography.Internal.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.AspNetCore.DataProtection.Abstractions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.AspNetCore.DataProtection.Abstractions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.AspNetCore.DataProtection.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.AspNetCore.DataProtection.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.Abstractions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.Abstractions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.Binder.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.Binder.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.CommandLine.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.CommandLine.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.FileExtensions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.FileExtensions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.Json.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.Json.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Configuration.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.DependencyInjection.Abstractions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.DependencyInjection.Abstractions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.DependencyInjection.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.DependencyInjection.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Diagnostics.Abstractions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Diagnostics.Abstractions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Diagnostics.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Diagnostics.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.FileProviders.Abstractions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.FileProviders.Abstractions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.FileProviders.Physical.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.FileProviders.Physical.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.FileSystemGlobbing.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.FileSystemGlobbing.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Hosting.Abstractions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Hosting.Abstractions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Http.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Http.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Logging.Abstractions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Logging.Abstractions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Logging.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Logging.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Options.ConfigurationExtensions.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Options.ConfigurationExtensions.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Options.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Options.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Primitives.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Microsoft.Extensions.Primitives.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Module.Interfaces.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Module.Interfaces.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\Module.Interfaces.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.Authentication.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.Authentication.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.DataProtection.X509Certificates.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.DataProtection.X509Certificates.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.DataProtection.X509Certificates.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.Interfaces.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.Interfaces.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.deps.json).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.dll.config).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.exe).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.log4net.config).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.runtimeconfig.json).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServer.staticwebassets.endpoints.json).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServices.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.IWAServices.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.Options.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.Options.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.SharedWeb.DependencyInjection.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.SharedWeb.DependencyInjection.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.SharedWeb.Feeds.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.SharedWeb.Feeds.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.X509Certificates.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCall.X509Certificates.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCallMetrics.Api.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCallMetrics.Api.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCallMetrics.Api.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCallMetrics.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\OnCallMetrics.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\package-lock.json).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\package.json).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\PacketTypesCompat.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\PacketTypesCompat.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ParameterAccess.Database.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ParameterAccess.Database.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ParameterAccess.Database.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ParameterAccess.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ParameterAccess.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ParameterAccess.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ProjectManager.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ProjectManager.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\ServicesMessages.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionAccess.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionAccess.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionReaderDB.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionReaderDB.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionReaderNet.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionReaderNet.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionWriterNet.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SessionWriterNet.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Collections.Immutable.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Collections.Immutable.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.ComponentModel.Composition.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.ComponentModel.Composition.Registration.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.ComponentModel.Composition.Registration.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.ComponentModel.Composition.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Configuration.ConfigurationManager.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Configuration.ConfigurationManager.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Diagnostics.DiagnosticSource.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Diagnostics.DiagnosticSource.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Diagnostics.EventLog.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Diagnostics.EventLog.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Formats.Asn1.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Formats.Asn1.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Reflection.Context.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Reflection.Context.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Security.Cryptography.Pkcs.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Security.Cryptography.Pkcs.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Security.Cryptography.ProtectedData.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Security.Cryptography.ProtectedData.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Security.Cryptography.Xml.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Security.Cryptography.Xml.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Text.Json.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Text.Json.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Threading.Tasks.Dataflow.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\System.Threading.Tasks.Dataflow.xml).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SystemMessageRelay.dll).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\SystemMessageRelay.pdb).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\web.config).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\wwwroot\favicon.ico).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\wwwroot\favicon.ico.br).
+20:34:01 [app-prereq] Info: Updating file (Default Web Site/OnCall.iwaserver\wwwroot\favicon.ico.gz).
+20:34:01 [app-prereq] Total changes: 208 (0 added, 0 deleted, 208 updated, 0 parameters changed, 37895720 bytes copied)
+20:34:01 [app-prereq] Web Deploy complete. Site files installed.
+20:34:01 [app-prereq] Setting idle timeout to 0...
+20:34:01 [app-prereq] Assigning application pool to OnCall.iwaserver website...
+20:34:04 [app-prereq] Linking to default certificate for token signing...
+20:34:04 [app-prereq] Granting AppPool permissions to default certificate
+20:34:04 [app-prereq] Permissions updated for IIS AppPool\OnCall.iwaserver
+20:34:04 [app-prereq]  The upgrade of OnCall.iwaserver was successful.
+20:34:04 [app-prereq]   Software install location not explicitly set, it could be in package or
+20:34:04 [app-prereq]   default install location of installer.
+20:34:04 [app-prereq] sqlsysclrtypes v11.2.5058.2 is the latest version available based on your source(s).
+20:34:04 [app-prereq] UrlRewrite v2.1.20171010 is the latest version available based on your source(s).
+20:34:04 [app-prereq] vcredist140 v14.38.33130 is the latest version available based on your source(s).
+20:34:04 [app-prereq] Webdeploy v3.6.20170627 is the latest version available based on your source(s).
+20:34:04 [app-prereq] 
+20:34:04 [app-prereq] Chocolatey upgraded 1/9 packages. 
+20:34:04 [app-prereq]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+20:34:04 [app-prereq] 
+20:34:04 [app-prereq] Upgraded:
+20:34:04 [app-prereq]  - OnCall.iwaserver v11.2.0.54
+20:34:04 [app-oncall] === OnCall installation on INOCTOCD111D ===
+20:34:07 [app-oncall] > C:\OnCall_Setup\Delivery\Setup.ps1
+20:34:08 [app-oncall] Enabling choco feature 'stopOnFirstPackageFailure'...
+20:34:08 [app-oncall] Enabling choco feature 'stopOnFirstPackageFailure'...
+20:34:09 [app-oncall] Chocolatey v2.7.5
+20:34:09 [app-oncall] Nothing to change. Config already set.
+20:34:10 [app-oncall] Chocolatey v2.7.5
+20:34:10 [app-oncall] Upgrading the following packages:
+20:34:10 [app-oncall] oncall.website;recommendunit;tracker;schedulerservice;cad_db_utility;cadbulkloader;cadinstall.extension;cfgparam;maintaincaddb;restfulcad;cadnotificationservice;informer.CoreServices;informer.ProviderModule;featureflagservice;devicenotification.coreservices;OnCallConnectEF;alertmodule;OnCall.PSModule;OnCall.CustomView;OutlookCalendarService;CalltakerConnectorTestbed;OnCall.identity;geomonitor;AniAliTestTool;oncall.webapi;oncall.realtime.webapi;OnCall.Strings;OnCall.Configuration;OnCall.Proxy;admincommandsmodule;adupdatemodule;configserver;dispatchcommandsservice;geomodule;infrastructuresupportservice;oncall.dispatch;oncall.infrastructure;InquiryService
+20:34:10 [app-oncall] By upgrading, you accept licenses for the packages.
+20:34:13 [app-oncall] OnCall.Website v11.2.0.579 is the latest version available based on your source(s).
+20:34:13 [app-oncall] recommendunit v11.2.0.567 is the latest version available based on your source(s).
+20:34:13 [app-oncall] Tracker v11.2.0.127 is the latest version available based on your source(s).
+20:34:13 [app-oncall] schedulerservice v11.2.0.697 is the latest version available based on your source(s).
+20:34:13 [app-oncall] cad_db_utility v11.2.0.484 is the latest version available based on your source(s).
+20:34:13 [app-oncall] cadbulkloader v11.2.0.623 is the latest version available based on your source(s).
+20:34:13 [app-oncall] cadinstall.extension v1.0.1 is the latest version available based on your source(s).
+20:34:13 [app-oncall] cfgparam v11.2.0.802 is the latest version available based on your source(s).
+20:34:13 [app-oncall] MaintainCadDb v11.2.0.12 is the latest version available based on your source(s).
+20:34:13 [app-oncall] RestfulCad v11.2.0.116 is the latest version available based on your source(s).
+20:34:13 [app-oncall] CadNotificationService v11.2.0.101 is the latest version available based on your source(s).
+20:34:13 [app-oncall] Informer.CoreServices v11.2.0.134 is the latest version available based on your source(s).
+20:34:13 [app-oncall] Informer.ProviderModule v11.2.0.134 is the latest version available based on your source(s).
+20:34:13 [app-oncall] featureflagservice v11.2.0.697 is the latest version available based on your source(s).
+20:34:13 [app-oncall] DeviceNotification.CoreServices v11.2.0.75 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCallConnectEF v11.2.0.69 is the latest version available based on your source(s).
+20:34:13 [app-oncall] AlertModule v11.2.0.575 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.PSModule v11.2.0.1 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.CustomView v11.2.0.6 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OutlookCalendarService v11.2.0.52 is the latest version available based on your source(s).
+20:34:13 [app-oncall] CalltakerConnectorTestbed v11.2.0.577 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.identity v11.2.0.588 is the latest version available based on your source(s).
+20:34:13 [app-oncall] geomonitor v11.2.0.52 is the latest version available based on your source(s).
+20:34:13 [app-oncall] AniAliTestTool v11.2.0.67 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.WebApi v11.2.0.548 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.RealTime.WebApi v11.2.0.560 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.Strings v11.2.0.802 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.Configuration v11.2.0.802 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.Proxy v11.2.0.579 is the latest version available based on your source(s).
+20:34:13 [app-oncall] AdminCommandsModule v11.2.0.444 is the latest version available based on your source(s).
+20:34:13 [app-oncall] AdUpdateModule v11.2.0.322 is the latest version available based on your source(s).
+20:34:13 [app-oncall] ConfigServer v11.2.0.322 is the latest version available based on your source(s).
+20:34:13 [app-oncall] DispatchCommandsService v11.2.0.677 is the latest version available based on your source(s).
+20:34:13 [app-oncall] GeoModule v11.2.0.320 is the latest version available based on your source(s).
+20:34:13 [app-oncall] InfrastructureSupportService v11.2.0.322 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.Dispatch v11.2.0.233 is the latest version available based on your source(s).
+20:34:13 [app-oncall] OnCall.Infrastructure v11.2.0.650 is the latest version available based on your source(s).
+20:34:13 [app-oncall] InquiryService v11.2.0.322 is the latest version available based on your source(s).
+20:34:13 [app-oncall] 
+20:34:13 [app-oncall] Chocolatey upgraded 0/38 packages. 
+20:34:13 [app-oncall]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+20:34:13 [app-ismconfig] === Copy the services files on INOCTOCD111D ===
+20:34:16 [app-ismconfig] > C:\OnCall_Setup\_CommonSetup\release\scripts\CopyIsmConfigFiles.ps1
+20:34:16 [app-ismconfig] Cleaning up old ISM Config files...
+20:34:16 [app-ismconfig] 
+20:34:16 [app-ismconfig] Cleaning up old ISM Config files...
+20:34:16 [app-ismconfig] 
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\AdminCommandsModule-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\AdUpdateModule-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\cns-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\cnsSignalR-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\ConfigServer-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\CREClient-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\CREEditor-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\CREServer-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\DeviceNotificationCoreServices-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\DispatchCommandsService-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\featureflagservice-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\GeoModule-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\InformerCoreServices-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\InformerProviderModule-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\InfrastructureSupportService-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\InquiryService-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\OnCallDispatch-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\onCallIdentityServer-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\OnCallInfrastructure-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\OnCallProxy-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\onCallRealTimeWebApi-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\onCallWebApi-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\onCallWebsite-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\OutlookCalendarService-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\recommendUnitService-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\restapi-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target 
+20:34:16 [app-ismconfig] "C:\ProgramData\Intergraph\Cad\ISM\schedulerservice-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\ServiceAdmin-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\ServiceHandler-app.json".
+20:34:16 [app-ismconfig] VERBOSE: Performing the operation "Remove File" on target "C:\ProgramData\Intergraph\Cad\ISM\tracker-app.json".
+20:34:16 [app-ismconfig] 
+20:34:16 [app-ismconfig] Copying ISM Config Files to C:\ProgramData\Intergraph\Cad\ISM...
+20:34:16 [app-ismconfig] 
+20:34:16 [app-ismconfig] 
+20:34:16 [app-ismconfig] Copying ISM Config Files to C:\ProgramData\Intergraph\Cad\ISM...
+20:34:16 [app-ismconfig] 
+20:34:16 [app-ismconfig] FAILED: Cannot bind argument to parameter 'EnvPathList' because it is an empty string.

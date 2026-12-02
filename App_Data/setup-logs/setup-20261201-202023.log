@@ -1,0 +1,58 @@
+20:20:23 [app-dotnet] === .NET installation on INOCTOCD111D ===
+20:20:26 [app-dotnet] > C:\OnCall_Setup\_CommonSetup\release\scripts\InstallDotNet.ps1
+20:20:26 [app-dotnet] Starting .NET 10.0.15 installations...
+20:20:26 [app-dotnet] Starting .NET 10.0.15 installations...
+20:20:32 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+20:20:32 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+20:20:35 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+20:20:35 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+20:20:38 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+20:20:38 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+20:20:39 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+20:20:39 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+20:20:39 [app-dotnet] 
+20:20:39 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+20:20:39 [app-dotnet] 
+20:20:39 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+20:21:06 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+20:21:06 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+20:21:06 [app-dotnet] 
+20:21:06 [app-dotnet] .NET Framework and Core installations completed successfully
+20:21:06 [app-dotnet] 
+20:21:06 [app-dotnet] .NET Framework and Core installations completed successfully
+20:21:06 [app-choco] === Chocolatey installation on INOCTOCD111D ===
+20:21:08 [app-choco] Chocolatey is already installed: C:\ProgramData\chocolatey\bin\choco.exe
+20:21:08 [app-firewall] === Turn off Windows Firewall on INOCTOCD111D ===
+20:21:14 [app-firewall] Firewall profile Domain: Enabled=False
+20:21:14 [app-firewall] Firewall profile Private: Enabled=False
+20:21:14 [app-firewall] Firewall profile Public: Enabled=False
+20:21:14 [app-prereq] === OnCall prerequisite installation on INOCTOCD111D ===
+20:21:16 [app-prereq] > C:\OnCall_Setup\Delivery\Setup.ps1
+20:21:17 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+20:21:17 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+20:21:19 [app-prereq] Chocolatey v2.7.5
+20:21:19 [app-prereq] Nothing to change. Config already set.
+20:21:20 [app-prereq] Chocolatey v2.7.5
+20:21:20 [app-prereq] Upgrading the following packages:
+20:21:20 [app-prereq] cadglobalconfig;erlang;ism;ismadmin;oncall.iis.install;OnCall.iwaserver;rabbitmq;sqlsysclrtypes;UrlRewrite;vcredist140;webdeploy
+20:21:20 [app-prereq] By upgrading, you accept licenses for the packages.
+20:21:24 [app-prereq] cadglobalconfig v0.0.3 is the latest version available based on your source(s).
+20:21:24 [app-prereq] erlang is not installed. Installing...
+20:21:24 [app-prereq] erlang not installed. The package was not found with the source(s) listed.
+20:21:24 [app-prereq]  Source(s): 'C:\OnCall_Setup\Delivery\packages'
+20:21:24 [app-prereq]  NOTE: When you specify explicit sources, it overrides default sources.
+20:21:24 [app-prereq] If the package version is a prerelease and you didn't specify `--pre`,
+20:21:24 [app-prereq]  the package may not be found.
+20:21:24 [app-prereq] Please see https://docs.chocolatey.org/en-us/troubleshooting for more
+20:21:24 [app-prereq]  assistance.
+20:21:24 [app-prereq] ISM v11.2.0.606 is the latest version available based on your source(s).
+20:21:24 [app-prereq] ismadmin v11.2.0.55 is the latest version available based on your source(s).
+20:21:24 [app-prereq] oncall.iis.install v1.0.1 is the latest version available based on your source(s).
+20:21:24 [app-prereq] 
+20:21:24 [app-prereq] You have OnCall.iwaserver v11.2.0.26 installed. Version 11.2.0.54 is available based on your source(s).
+20:21:24 [app-prereq] 
+20:21:24 [app-prereq] Chocolatey upgraded 0/0 packages. 
+20:21:24 [app-prereq]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+20:21:24 [app-prereq] Value cannot be null or an empty string.
+20:21:24 [app-prereq] Parameter name: value
+20:21:25 [app-prereq] FAILED: Setup.ps1 exited with code 1.

@@ -1,0 +1,455 @@
+01:45:41 [app-dotnet] === .NET installation on INHACKATHONSRV ===
+01:45:43 [app-dotnet] > C:\OnCall_Setup\_CommonSetup\release\scripts\InstallDotNet.ps1
+01:45:43 [app-dotnet] Starting .NET 10.0.15 installations...
+01:45:43 [app-dotnet] Starting .NET 10.0.15 installations...
+01:45:44 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+01:45:44 [app-dotnet] - dotnet-runtime-10.0.15-win-x64.exe finished successfully.
+01:45:46 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+01:45:46 [app-dotnet] - windowsdesktop-runtime-10.0.15-win-x64.exe finished successfully.
+01:45:51 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+01:45:51 [app-dotnet] - dotnet-hosting-10.0.15-win.exe finished successfully.
+01:45:52 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+01:45:52 [app-dotnet] - aspnetcore-runtime-10.0.15-win-x64.exe finished successfully.
+01:45:52 [app-dotnet] 
+01:45:52 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+01:45:52 [app-dotnet] 
+01:45:52 [app-dotnet] Starting .NET Framework 4.8.1 installation...
+01:46:26 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+01:46:26 [app-dotnet] - .NET Framework 4.8.1 installed successfully.
+01:46:26 [app-dotnet] 
+01:46:26 [app-dotnet] .NET Framework and Core installations completed successfully
+01:46:26 [app-dotnet] 
+01:46:26 [app-dotnet] .NET Framework and Core installations completed successfully
+01:46:26 [app-choco] === Chocolatey installation on INHACKATHONSRV ===
+01:46:27 [app-choco] Chocolatey is already installed: C:\ProgramData\chocolatey\bin\choco.exe
+01:46:28 [app-firewall] === Turn off Windows Firewall on INHACKATHONSRV ===
+01:46:30 [app-firewall] Firewall profile Domain: Enabled=False
+01:46:30 [app-firewall] Firewall profile Private: Enabled=False
+01:46:30 [app-firewall] Firewall profile Public: Enabled=False
+01:46:30 [app-prereq] === OnCall prerequisite installation on INHACKATHONSRV ===
+01:46:31 [app-prereq] > C:\OnCall_Setup\Delivery\Setup.ps1
+01:46:32 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+01:46:32 [app-prereq] Enabling choco feature 'stopOnFirstPackageFailure'...
+01:46:33 [app-prereq] Chocolatey v2.7.5
+01:46:33 [app-prereq] Nothing to change. Config already set.
+01:46:35 [app-prereq] Chocolatey v2.7.5
+01:46:35 [app-prereq] Upgrading the following packages:
+01:46:35 [app-prereq] cadglobalconfig;ism;ismadmin;oncall.iis.install;OnCall.iwaserver;sqlsysclrtypes;UrlRewrite;vcredist140;webdeploy;maintaincaddb;cad_db_utility
+01:46:35 [app-prereq] By upgrading, you accept licenses for the packages.
+01:46:35 [app-prereq] cadglobalconfig v0.0.3 is the latest version available based on your source(s).
+01:46:35 [app-prereq] ISM v11.2.0.606 is the latest version available based on your source(s).
+01:46:35 [app-prereq] ismadmin v11.2.0.55 is the latest version available based on your source(s).
+01:46:35 [app-prereq] oncall.iis.install v1.0.1 is the latest version available based on your source(s).
+01:46:35 [app-prereq] OnCall.iwaserver v11.2.0.54 is the latest version available based on your source(s).
+01:46:35 [app-prereq] sqlsysclrtypes v11.2.5058.2 is the latest version available based on your source(s).
+01:46:35 [app-prereq] UrlRewrite v2.1.20171010 is the latest version available based on your source(s).
+01:46:35 [app-prereq] vcredist140 v14.38.33130 is the latest version available based on your source(s).
+01:46:35 [app-prereq] Webdeploy v3.6.20170627 is the latest version available based on your source(s).
+01:46:35 [app-prereq] MaintainCadDb v11.2.0.12 is the latest version available based on your source(s).
+01:46:35 [app-prereq] cad_db_utility v11.2.0.484 is the latest version available based on your source(s).
+01:46:35 [app-prereq] 
+01:46:35 [app-prereq] Chocolatey upgraded 0/11 packages. 
+01:46:35 [app-prereq]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+01:46:35 [app-draft] === Generate onboarding draft on INHACKATHONSRV ===
+01:46:35 [app-draft] Reading the latest SchemaHistory record from hackdb2509 on INWIN2025DBSRV ...
+01:46:36 [app-draft] Database deployed with version 10250900 (from dbo.SchemaHistory, 11/30/2026 07:05:44 +05:30).
+01:46:38 [app-draft] Found 26 item(s) in C:\Program Files\Intergraph\sql\upgrade on INHACKATHONSRV.
+01:46:39 [app-draft] Read 387 schema change(s) from 10250900_to_11000000.xml.
+01:46:39 [app-draft] Read 26 schema change(s) from 11000000_to_11000100.xml.
+01:46:39 [app-draft] Read 38 schema change(s) from 11000100_to_11000200.xml.
+01:46:39 [app-draft] Upgrade path: 3 file(s) from 10250900 to 11000200: 10250900_to_11000000.xml -> 11000000_to_11000100.xml -> 11000100_to_11000200.xml
+01:46:39 [app-draft] Schema changes read from the upgrade files: 451.
+01:46:39 [app-draft] Draft saved: C:\TestProject\DatabaseImportWorkbench-local\App_Data\drafts\onboarding-draft-hackdb2509-20261202-014639.md
+01:46:39 [app-draft] Paused: review the onboarding draft, then click 'Continue installation'.
+01:47:04 [app-draft] Draft reviewed; continuing the installation.
+01:47:04 [app-oncall] === OnCall installation on INHACKATHONSRV ===
+01:47:06 [app-oncall] > C:\OnCall_Setup\Delivery\Setup.ps1
+01:47:07 [app-oncall] Enabling choco feature 'stopOnFirstPackageFailure'...
+01:47:07 [app-oncall] Enabling choco feature 'stopOnFirstPackageFailure'...
+01:47:08 [app-oncall] Chocolatey v2.7.5
+01:47:08 [app-oncall] Nothing to change. Config already set.
+01:47:09 [app-oncall] Chocolatey v2.7.5
+01:47:09 [app-oncall] Upgrading the following packages:
+01:47:09 [app-oncall] oncall.website;recommendunit;tracker;schedulerservice;cadbulkloader;cadinstall.extension;cfgparam;restfulcad;cadnotificationservice;informer.CoreServices;informer.ProviderModule;featureflagservice;devicenotification.coreservices;OnCallConnectEF;alertmodule;OnCall.PSModule;OnCall.CustomView;OutlookCalendarService;CalltakerConnectorTestbed;OnCall.identity;geomonitor;AniAliTestTool;oncall.webapi;oncall.realtime.webapi;OnCall.Strings;OnCall.Configuration;OnCall.Proxy;admincommandsmodule;adupdatemodule;configserver;dispatchcommandsservice;geomodule;infrastructuresupportservice;oncall.dispatch;oncall.infrastructure;InquiryService
+01:47:09 [app-oncall] By upgrading, you accept licenses for the packages.
+01:47:09 [app-oncall] oncall.website is not installed. Installing...
+01:47:10 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:47:15 [app-oncall] 
+01:47:15 [app-oncall] OnCall.Website v11.2.0.579
+01:47:15 [app-oncall] OnCall.Website package files upgrade completed. Performing other installation steps.
+01:47:23 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OnCall.Website\tools\..\OnCall.Website\OnCall.Website.Install.zip to C:\Program Files\Intergraph\OnCall.Website...
+01:48:10 [app-oncall] C:\Program Files\Intergraph\OnCall.Website
+01:48:10 [app-oncall] C:\Program Files\Intergraph\OnCall.Website\StaticFiles\AddonViews
+01:48:10 [app-oncall] C:\Program Files\Intergraph\OnCall.Website\StaticFiles\AddonViews\Administrator
+01:48:10 [app-oncall] C:\Program Files\Intergraph\OnCall.Website\StaticFiles\CustomViews\Administrator
+01:48:13 [app-oncall]  The upgrade of OnCall.Website was successful.
+01:48:13 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OnCall.Website'
+01:48:13 [app-oncall] recommendunit is not installed. Installing...
+01:48:13 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:48:15 [app-oncall] 
+01:48:15 [app-oncall] recommendunit v11.2.0.567
+01:48:15 [app-oncall] recommendunit package files upgrade completed. Performing other installation steps.
+01:48:15 [app-oncall] UnitRecommendationModule
+01:48:15 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\recommendunit\tools\..\RecommendUnit\RecommendUnit.Install.zip to C:\Program Files\Intergraph\recommendunit...
+01:48:17 [app-oncall] C:\Program Files\Intergraph\recommendunit
+01:48:17 [app-oncall]  The upgrade of recommendunit was successful.
+01:48:17 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\recommendunit'
+01:48:17 [app-oncall] tracker is not installed. Installing...
+01:48:17 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:48:19 [app-oncall] 
+01:48:19 [app-oncall] Tracker v11.2.0.127
+01:48:19 [app-oncall] Tracker package files upgrade completed. Performing other installation steps.
+01:48:19 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\Tracker\tools\..\Tracker\Tracker.Install.zip to C:\Program Files\Intergraph\Tracker...
+01:48:21 [app-oncall] C:\Program Files\Intergraph\Tracker
+01:48:21 [app-oncall] Tracker
+01:48:21 [app-oncall]  The upgrade of Tracker was successful.
+01:48:21 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\Tracker'
+01:48:21 [app-oncall] schedulerservice is not installed. Installing...
+01:48:22 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:48:23 [app-oncall] 
+01:48:23 [app-oncall] schedulerservice v11.2.0.697
+01:48:23 [app-oncall] schedulerservice package files upgrade completed. Performing other installation steps.
+01:48:23 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\schedulerservice\tools\..\SchedulerService\SchedulerService.Install.zip to C:\Program Files\Intergraph\schedulerservice...
+01:48:24 [app-oncall] C:\Program Files\Intergraph\schedulerservice
+01:48:25 [app-oncall]  The upgrade of schedulerservice was successful.
+01:48:25 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\schedulerservice'
+01:48:25 [app-oncall] cadbulkloader is not installed. Installing...
+01:48:25 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:48:31 [app-oncall] 
+01:48:31 [app-oncall] cadbulkloader v11.2.0.623
+01:48:31 [app-oncall] cadbulkloader package files upgrade completed. Performing other installation steps.
+01:48:32 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\cadbulkloader\tools\..\CadBulkLoader\CadBulkLoader.Install.zip to C:\Program Files\Intergraph\cadbulkloader...
+01:48:34 [app-oncall] C:\Program Files\Intergraph\cadbulkloader
+01:48:36 [app-oncall]  The upgrade of cadbulkloader was successful.
+01:48:36 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\cadbulkloader'
+01:48:36 [app-oncall] cadinstall.extension v1.0.1 is the latest version available based on your source(s).
+01:48:36 [app-oncall] cfgparam v11.2.0.802 is the latest version available based on your source(s).
+01:48:36 [app-oncall] restfulcad is not installed. Installing...
+01:48:37 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:48:38 [app-oncall] 
+01:48:38 [app-oncall] RestfulCad v11.2.0.116
+01:48:38 [app-oncall] RestfulCad package files upgrade completed. Performing other installation steps.
+01:48:38 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\RestfulCad\tools\..\RestfulCad\RestfulCad.Install.zip to C:\Program Files\Intergraph\RestfulCad...
+01:48:42 [app-oncall] C:\Program Files\Intergraph\RestfulCad
+01:48:42 [app-oncall]  The upgrade of RestfulCad was successful.
+01:48:42 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\RestfulCad'
+01:48:42 [app-oncall] cadnotificationservice is not installed. Installing...
+01:48:42 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:48:48 [app-oncall] 
+01:48:48 [app-oncall] CadNotificationService v11.2.0.101
+01:48:48 [app-oncall] CadNotificationService package files upgrade completed. Performing other installation steps.
+01:48:48 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\CadNotificationService\tools\..\CadNotificationService\CadNotificationService.Install.zip to C:\Program Files\Intergraph\CadNotificationService...
+01:48:50 [app-oncall] C:\Program Files\Intergraph\CadNotificationService
+01:48:50 [app-oncall]  The upgrade of CadNotificationService was successful.
+01:48:50 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\CadNotificationService'
+01:48:50 [app-oncall] informer.CoreServices is not installed. Installing...
+01:48:50 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:48:55 [app-oncall] 
+01:48:55 [app-oncall] Informer.CoreServices v11.2.0.134
+01:48:55 [app-oncall] Informer.CoreServices package files upgrade completed. Performing other installation steps.
+01:48:55 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\Informer.CoreServices\tools\..\Informer.CoreServices\Informer.CoreServices.Install.zip to C:\Program Files\Intergraph\Informer.CoreServices...
+01:48:56 [app-oncall] C:\Program Files\Intergraph\Informer.CoreServices
+01:48:56 [app-oncall] Informer
+01:48:57 [app-oncall]  The upgrade of Informer.CoreServices was successful.
+01:48:57 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\Informer.CoreServices'
+01:48:57 [app-oncall] informer.ProviderModule is not installed. Installing...
+01:48:57 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:09 [app-oncall] 
+01:49:09 [app-oncall] Informer.ProviderModule v11.2.0.134
+01:49:09 [app-oncall] Informer.ProviderModule package files upgrade completed. Performing other installation steps.
+01:49:09 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\Informer.ProviderModule\tools\..\Informer.ProviderModule\Informer.ProviderModule.Install.zip to C:\Program Files\Intergraph\Informer.ProviderModule...
+01:49:15 [app-oncall] C:\Program Files\Intergraph\Informer.ProviderModule
+01:49:16 [app-oncall]  The upgrade of Informer.ProviderModule was successful.
+01:49:16 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\Informer.ProviderModule'
+01:49:16 [app-oncall] featureflagservice is not installed. Installing...
+01:49:16 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:19 [app-oncall] 
+01:49:19 [app-oncall] featureflagservice v11.2.0.697
+01:49:19 [app-oncall] featureflagservice package files upgrade completed. Performing other installation steps.
+01:49:19 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\featureflagservice\tools\..\FeatureFlagService\FeatureFlagService.Install.zip to C:\Program Files\Intergraph\featureflagservice...
+01:49:21 [app-oncall] C:\Program Files\Intergraph\featureflagservice
+01:49:21 [app-oncall]  The upgrade of featureflagservice was successful.
+01:49:21 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\featureflagservice'
+01:49:21 [app-oncall] devicenotification.coreservices is not installed. Installing...
+01:49:23 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:26 [app-oncall] 
+01:49:26 [app-oncall] DeviceNotification.CoreServices v11.2.0.75
+01:49:26 [app-oncall] DeviceNotification.CoreServices package files upgrade completed. Performing other installation steps.
+01:49:26 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\DeviceNotification.CoreServices\tools\..\DeviceNotification.CoreServices\DeviceNotification.CoreServices.Install.zip to C:\Program Files\Intergraph\DeviceNotification.CoreServices...
+01:49:29 [app-oncall] C:\Program Files\Intergraph\DeviceNotification.CoreServices
+01:49:30 [app-oncall] devicenotification
+01:49:30 [app-oncall]  The upgrade of DeviceNotification.CoreServices was successful.
+01:49:30 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\DeviceNotification.CoreServices'
+01:49:30 [app-oncall] OnCallConnectEF is not installed. Installing...
+01:49:30 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:32 [app-oncall] 
+01:49:32 [app-oncall] OnCallConnectEF v11.2.0.69
+01:49:32 [app-oncall] OnCallConnectEF package files upgrade completed. Performing other installation steps.
+01:49:32 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OnCallConnectEF\tools\..\OnCallConnectEF\OnCallConnectEF.Install.zip to C:\Program Files\Intergraph\OnCallConnectEF...
+01:49:32 [app-oncall] C:\Program Files\Intergraph\OnCallConnectEF
+01:49:32 [app-oncall]  The upgrade of OnCallConnectEF was successful.
+01:49:32 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OnCallConnectEF'
+01:49:32 [app-oncall] alertmodule is not installed. Installing...
+01:49:33 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:35 [app-oncall] 
+01:49:35 [app-oncall] AlertModule v11.2.0.575
+01:49:35 [app-oncall] AlertModule package files upgrade completed. Performing other installation steps.
+01:49:35 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\AlertModule\tools\..\AlertModule\AlertModule.Install.zip to C:\Program Files\Intergraph\AlertModule...
+01:49:39 [app-oncall] C:\Program Files\Intergraph\AlertModule
+01:49:39 [app-oncall]  The upgrade of AlertModule was successful.
+01:49:39 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\AlertModule'
+01:49:39 [app-oncall] OnCall.PSModule is not installed. Installing...
+01:49:39 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:39 [app-oncall] 
+01:49:39 [app-oncall] OnCall.PSModule v11.2.0.1
+01:49:39 [app-oncall] OnCall.PSModule package files upgrade completed. Performing other installation steps.
+01:49:39 [app-oncall]  The upgrade of OnCall.PSModule was successful.
+01:49:39 [app-oncall]   Software install location not explicitly set, it could be in package or
+01:49:39 [app-oncall]   default install location of installer.
+01:49:39 [app-oncall] OnCall.CustomView is not installed. Installing...
+01:49:39 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:41 [app-oncall] 
+01:49:41 [app-oncall] OnCall.CustomView v11.2.0.6
+01:49:41 [app-oncall] OnCall.CustomView package files upgrade completed. Performing other installation steps.
+01:49:41 [app-oncall]  The upgrade of OnCall.CustomView was successful.
+01:49:41 [app-oncall]   Software install location not explicitly set, it could be in package or
+01:49:41 [app-oncall]   default install location of installer.
+01:49:41 [app-oncall] OutlookCalendarService is not installed. Installing...
+01:49:41 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:45 [app-oncall] 
+01:49:45 [app-oncall] OutlookCalendarService v11.2.0.52
+01:49:45 [app-oncall] OutlookCalendarService package files upgrade completed. Performing other installation steps.
+01:49:45 [app-oncall] OutlookCalendarService
+01:49:45 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OutlookCalendarService\tools\..\OutlookCalendarService\OutlookCalendarService.Install.zip to C:\Program Files\Intergraph\OutlookCalendarService...
+01:49:47 [app-oncall] C:\Program Files\Intergraph\OutlookCalendarService
+01:49:47 [app-oncall]  The upgrade of OutlookCalendarService was successful.
+01:49:47 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OutlookCalendarService'
+01:49:47 [app-oncall] CalltakerConnectorTestbed is not installed. Installing...
+01:49:47 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:52 [app-oncall] 
+01:49:52 [app-oncall] CalltakerConnectorTestbed v11.2.0.577
+01:49:52 [app-oncall] CalltakerConnectorTestbed package files upgrade completed. Performing other installation steps.
+01:49:52 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\CalltakerConnectorTestbed\tools\..\CalltakerConnectorTestbed\CalltakerConnectorTestbed.Install.zip to C:\Program Files\Intergraph\CalltakerConnectorTestbed...
+01:49:52 [app-oncall] C:\Program Files\Intergraph\CalltakerConnectorTestbed
+01:49:52 [app-oncall]  The upgrade of CalltakerConnectorTestbed was successful.
+01:49:52 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\CalltakerConnectorTestbed'
+01:49:52 [app-oncall] OnCall.identity v11.2.0.588 is the latest version available based on your source(s).
+01:49:52 [app-oncall] geomonitor is not installed. Installing...
+01:49:52 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:49:56 [app-oncall] 
+01:49:56 [app-oncall] geomonitor v11.2.0.52
+01:49:56 [app-oncall] geomonitor package files upgrade completed. Performing other installation steps.
+01:49:56 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\geomonitor\tools\..\GeoMonitor\GeoMonitor.Install.zip to C:\Program Files\Intergraph\geomonitor...
+01:49:59 [app-oncall] C:\Program Files\Intergraph\geomonitor
+01:49:59 [app-oncall]  The upgrade of geomonitor was successful.
+01:49:59 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\geomonitor'
+01:50:01 [app-oncall] AniAliTestTool is not installed. Installing...
+01:50:01 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:06 [app-oncall] 
+01:50:06 [app-oncall] AniAliTestTool v11.2.0.67
+01:50:06 [app-oncall] AniAliTestTool package files upgrade completed. Performing other installation steps.
+01:50:06 [app-oncall] ------------------------------------------------------
+01:50:06 [app-oncall] Starting chocolateyinstall.ps1 for AniAliTestTool
+01:50:15 [app-oncall]  ShimGen has successfully created a shim for Pei.Vesta.Tpi.Browser.exe
+01:50:15 [app-oncall]  ShimGen has successfully created a shim for Pei.Vesta.Tpi.DiagnosticConsole.exe
+01:50:15 [app-oncall]  ShimGen has successfully created a shim for Pei.Vesta.Tpi.Emulator.exe
+01:50:15 [app-oncall]  ShimGen has successfully created a shim for ConfigureISForWebHelpPlus.exe
+01:50:15 [app-oncall]  ShimGen has successfully created a shim for ConfigureISForWebHelpPlus.exe
+01:50:15 [app-oncall]  ShimGen has successfully created a shim for ConfigureISForWebHelpPlus.exe
+01:50:15 [app-oncall]  The upgrade of AniAliTestTool was successful.
+01:50:15 [app-oncall]   Software install location not explicitly set, it could be in package or
+01:50:15 [app-oncall]   default install location of installer.
+01:50:15 [app-oncall] oncall.webapi is not installed. Installing...
+01:50:15 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:19 [app-oncall] 
+01:50:19 [app-oncall] OnCall.WebApi v11.2.0.548
+01:50:19 [app-oncall] OnCall.WebApi package files upgrade completed. Performing other installation steps.
+01:50:19 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OnCall.WebApi\tools\..\OnCall.WebApi\OnCall.WebApi.Install.zip to C:\Program Files\Intergraph\OnCall.WebApi...
+01:50:20 [app-oncall] C:\Program Files\Intergraph\OnCall.WebApi
+01:50:20 [app-oncall]  The upgrade of OnCall.WebApi was successful.
+01:50:20 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OnCall.WebApi'
+01:50:20 [app-oncall] oncall.realtime.webapi is not installed. Installing...
+01:50:21 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:24 [app-oncall] 
+01:50:24 [app-oncall] OnCall.RealTime.WebApi v11.2.0.560
+01:50:24 [app-oncall] OnCall.RealTime.WebApi package files upgrade completed. Performing other installation steps.
+01:50:24 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OnCall.RealTime.WebApi\tools\..\OnCall.RealTime.WebApi\OnCall.RealTime.WebApi.Install.zip to C:\Program Files\Intergraph\OnCall.RealTime.WebApi...
+01:50:25 [app-oncall] C:\Program Files\Intergraph\OnCall.RealTime.WebApi
+01:50:25 [app-oncall]  The upgrade of OnCall.RealTime.WebApi was successful.
+01:50:25 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OnCall.RealTime.WebApi'
+01:50:25 [app-oncall] OnCall.Strings v11.2.0.802 is the latest version available based on your source(s).
+01:50:25 [app-oncall] OnCall.Configuration v11.2.0.802 is the latest version available based on your source(s).
+01:50:25 [app-oncall] OnCall.Proxy is not installed. Installing...
+01:50:26 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:27 [app-oncall] 
+01:50:27 [app-oncall] OnCall.Proxy v11.2.0.579
+01:50:27 [app-oncall] OnCall.Proxy package files upgrade completed. Performing other installation steps.
+01:50:27 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OnCall.Proxy\tools\..\OnCall.Proxy\OnCall.Proxy.Install.zip to C:\Program Files\Intergraph\OnCall.Proxy...
+01:50:29 [app-oncall] C:\Program Files\Intergraph\OnCall.Proxy
+01:50:29 [app-oncall]  The upgrade of OnCall.Proxy was successful.
+01:50:29 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OnCall.Proxy'
+01:50:29 [app-oncall] admincommandsmodule is not installed. Installing...
+01:50:30 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:31 [app-oncall] 
+01:50:31 [app-oncall] AdminCommandsModule v11.2.0.444
+01:50:31 [app-oncall] AdminCommandsModule package files upgrade completed. Performing other installation steps.
+01:50:31 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\AdminCommandsModule\tools\..\AdminCommandsModule\AdminCommandsModule.Install.zip to C:\Program Files\Intergraph\AdminCommandsModule...
+01:50:34 [app-oncall] C:\Program Files\Intergraph\AdminCommandsModule
+01:50:34 [app-oncall]  The upgrade of AdminCommandsModule was successful.
+01:50:34 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\AdminCommandsModule'
+01:50:34 [app-oncall] adupdatemodule is not installed. Installing...
+01:50:35 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:38 [app-oncall] 
+01:50:38 [app-oncall] AdUpdateModule v11.2.0.322
+01:50:38 [app-oncall] AdUpdateModule package files upgrade completed. Performing other installation steps.
+01:50:38 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\AdUpdateModule\tools\..\AdUpdateModule\AdUpdateModule.Install.zip to C:\Program Files\Intergraph\AdUpdateModule...
+01:50:40 [app-oncall] C:\Program Files\Intergraph\AdUpdateModule
+01:50:40 [app-oncall]  The upgrade of AdUpdateModule was successful.
+01:50:40 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\AdUpdateModule'
+01:50:40 [app-oncall] configserver is not installed. Installing...
+01:50:41 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:44 [app-oncall] 
+01:50:44 [app-oncall] ConfigServer v11.2.0.322
+01:50:44 [app-oncall] ConfigServer package files upgrade completed. Performing other installation steps.
+01:50:44 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\ConfigServer\tools\..\ConfigServer\ConfigServer.Install.zip to C:\Program Files\Intergraph\ConfigServer...
+01:50:47 [app-oncall] C:\Program Files\Intergraph\ConfigServer
+01:50:47 [app-oncall]  The upgrade of ConfigServer was successful.
+01:50:47 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\ConfigServer'
+01:50:47 [app-oncall] dispatchcommandsservice is not installed. Installing...
+01:50:47 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:50:50 [app-oncall] 
+01:50:50 [app-oncall] DispatchCommandsService v11.2.0.677
+01:50:50 [app-oncall] DispatchCommandsService package files upgrade completed. Performing other installation steps.
+01:50:51 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\DispatchCommandsService\tools\..\DispatchCommandsService\DispatchCommandsService.Install.zip to C:\Program Files\Intergraph\DispatchCommandsService...
+01:50:54 [app-oncall] C:\Program Files\Intergraph\DispatchCommandsService
+01:50:54 [app-oncall]  The upgrade of DispatchCommandsService was successful.
+01:50:54 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\DispatchCommandsService'
+01:50:54 [app-oncall] geomodule is not installed. Installing...
+01:50:54 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:51:03 [app-oncall] 
+01:51:03 [app-oncall] GeoModule v11.2.0.320
+01:51:03 [app-oncall] GeoModule package files upgrade completed. Performing other installation steps.
+01:51:03 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\GeoModule\tools\..\GeoModule\GeoModule.Install.zip to C:\Program Files\Intergraph\GeoModule...
+01:51:05 [app-oncall] C:\Program Files\Intergraph\GeoModule
+01:51:05 [app-oncall]  The upgrade of GeoModule was successful.
+01:51:05 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\GeoModule'
+01:51:05 [app-oncall] infrastructuresupportservice is not installed. Installing...
+01:51:06 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:51:09 [app-oncall] 
+01:51:09 [app-oncall] InfrastructureSupportService v11.2.0.322
+01:51:09 [app-oncall] InfrastructureSupportService package files upgrade completed. Performing other installation steps.
+01:51:09 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\InfrastructureSupportService\tools\..\InfrastructureSupportService\InfrastructureSupportService.Install.zip to C:\Program Files\Intergraph\InfrastructureSupportService...
+01:51:11 [app-oncall] C:\Program Files\Intergraph\InfrastructureSupportService
+01:51:11 [app-oncall]  The upgrade of InfrastructureSupportService was successful.
+01:51:11 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\InfrastructureSupportService'
+01:51:11 [app-oncall] oncall.dispatch is not installed. Installing...
+01:51:12 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:51:19 [app-oncall] 
+01:51:19 [app-oncall] OnCall.Dispatch v11.2.0.233
+01:51:19 [app-oncall] OnCall.Dispatch package files upgrade completed. Performing other installation steps.
+01:51:19 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OnCall.Dispatch\tools\..\OnCall.Dispatch\OnCall.Dispatch.Install.zip to C:\Program Files\Intergraph\OnCall.Dispatch...
+01:51:22 [app-oncall] C:\Program Files\Intergraph\OnCall.Dispatch
+01:51:22 [app-oncall]  The upgrade of OnCall.Dispatch was successful.
+01:51:22 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OnCall.Dispatch'
+01:51:22 [app-oncall] oncall.infrastructure is not installed. Installing...
+01:51:23 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:51:26 [app-oncall] 
+01:51:26 [app-oncall] OnCall.Infrastructure v11.2.0.650
+01:51:26 [app-oncall] OnCall.Infrastructure package files upgrade completed. Performing other installation steps.
+01:51:26 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\OnCall.Infrastructure\tools\..\OnCall.Infrastructure\OnCall.Infrastructure.Install.zip to C:\Program Files\Intergraph\OnCall.Infrastructure...
+01:51:28 [app-oncall] C:\Program Files\Intergraph\OnCall.Infrastructure
+01:51:28 [app-oncall]  The upgrade of OnCall.Infrastructure was successful.
+01:51:28 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\OnCall.Infrastructure'
+01:51:28 [app-oncall] InquiryService is not installed. Installing...
+01:51:29 [app-oncall] Downloading package from source 'C:\OnCall_Setup\Delivery\packages'
+01:51:30 [app-oncall] 
+01:51:30 [app-oncall] InquiryService v11.2.0.322
+01:51:30 [app-oncall] InquiryService package files upgrade completed. Performing other installation steps.
+01:51:30 [app-oncall] Extracting C:\ProgramData\Chocolatey\lib\InquiryService\tools\..\InquiryService\InquiryService.Install.zip to C:\Program Files\Intergraph\InquiryService...
+01:51:32 [app-oncall] C:\Program Files\Intergraph\InquiryService
+01:51:32 [app-oncall]  The upgrade of InquiryService was successful.
+01:51:32 [app-oncall]   Deployed to 'C:\Program Files\Intergraph\InquiryService'
+01:51:32 [app-oncall] 
+01:51:32 [app-oncall] Chocolatey upgraded 31/36 packages. 
+01:51:32 [app-oncall]  See the log for details (C:\ProgramData\Chocolatey\logs\chocolatey.log).
+01:51:32 [app-oncall] 
+01:51:32 [app-oncall] Upgraded:
+01:51:32 [app-oncall]  - AdminCommandsModule v11.2.0.444
+01:51:32 [app-oncall]  - AdUpdateModule v11.2.0.322
+01:51:32 [app-oncall]  - AlertModule v11.2.0.575
+01:51:32 [app-oncall]  - AniAliTestTool v11.2.0.67
+01:51:32 [app-oncall]  - cadbulkloader v11.2.0.623
+01:51:32 [app-oncall]  - CadNotificationService v11.2.0.101
+01:51:32 [app-oncall]  - CalltakerConnectorTestbed v11.2.0.577
+01:51:32 [app-oncall]  - ConfigServer v11.2.0.322
+01:51:32 [app-oncall]  - DeviceNotification.CoreServices v11.2.0.75
+01:51:32 [app-oncall]  - DispatchCommandsService v11.2.0.677
+01:51:32 [app-oncall]  - featureflagservice v11.2.0.697
+01:51:32 [app-oncall]  - GeoModule v11.2.0.320
+01:51:32 [app-oncall]  - geomonitor v11.2.0.52
+01:51:32 [app-oncall]  - Informer.CoreServices v11.2.0.134
+01:51:32 [app-oncall]  - Informer.ProviderModule v11.2.0.134
+01:51:32 [app-oncall]  - InfrastructureSupportService v11.2.0.322
+01:51:32 [app-oncall]  - InquiryService v11.2.0.322
+01:51:32 [app-oncall]  - OnCall.CustomView v11.2.0.6
+01:51:32 [app-oncall]  - OnCall.Dispatch v11.2.0.233
+01:51:32 [app-oncall]  - OnCall.Infrastructure v11.2.0.650
+01:51:32 [app-oncall]  - OnCall.Proxy v11.2.0.579
+01:51:32 [app-oncall]  - OnCall.PSModule v11.2.0.1
+01:51:32 [app-oncall]  - OnCall.RealTime.WebApi v11.2.0.560
+01:51:32 [app-oncall]  - OnCall.WebApi v11.2.0.548
+01:51:32 [app-oncall]  - OnCall.Website v11.2.0.579
+01:51:32 [app-oncall]  - OnCallConnectEF v11.2.0.69
+01:51:32 [app-oncall]  - OutlookCalendarService v11.2.0.52
+01:51:32 [app-oncall]  - recommendunit v11.2.0.567
+01:51:32 [app-oncall]  - RestfulCad v11.2.0.116
+01:51:32 [app-oncall]  - schedulerservice v11.2.0.697
+01:51:32 [app-oncall]  - Tracker v11.2.0.127
+01:51:33 [app-ismconfig] === Copy the services files on INHACKATHONSRV ===
+01:51:43 [app-ismconfig] > C:\OnCall_Setup\_CommonSetup\release\deliverables\OrganizeIsmConfigs.ps1
+01:51:43 [app-ismconfig] ISM Directory: 
+01:51:43 [app-ismconfig] ISM Directory: C:\ProgramData\Intergraph\Cad\ISM
+01:51:43 [app-ismconfig] C:\ProgramData\Intergraph\Cad\ISM
+01:51:43 [app-ismconfig] Package Install Directory: 
+01:51:43 [app-ismconfig] Package Install Directory: C:\Program Files\Intergraph
+01:51:43 [app-ismconfig] C:\Program Files\Intergraph
+01:51:49 [app-ismconfig] 
+01:51:49 [app-ismconfig] Copying ISM config files to C:\ProgramData\Intergraph\Cad\ISM...
+01:51:49 [app-ismconfig] 
+01:51:49 [app-ismconfig] Copying ISM config files to C:\ProgramData\Intergraph\Cad\ISM...
+01:51:49 [app-ismconfig] 
+01:51:49 [app-ismconfig] JSON files located in C:\ProgramData\Intergraph\Cad\ISM:
+01:51:49 [app-ismconfig] 
+01:51:49 [app-ismconfig] JSON files located in C:\ProgramData\Intergraph\Cad\ISM:
+01:51:49 [app-ismconfig] AdminCommandsModule-app.json
+01:51:49 [app-ismconfig] AdUpdateModule-app.json
+01:51:49 [app-ismconfig] alertmodule-app.json
+01:51:49 [app-ismconfig] cns-app.json
+01:51:49 [app-ismconfig] cnsSignalR-app.json
+01:51:49 [app-ismconfig] ConfigServer-app.json
+01:51:49 [app-ismconfig] DeviceNotificationCoreServices-app.json
+01:51:49 [app-ismconfig] DispatchCommandsService-app.json
+01:51:49 [app-ismconfig] featureflagservice-app.json
+01:51:49 [app-ismconfig] GeoModule-app.json
+01:51:49 [app-ismconfig] geomonitor-app.json
+01:51:49 [app-ismconfig] InformerCoreServices-app.json
+01:51:49 [app-ismconfig] InformerProviderModule-app.json
+01:51:49 [app-ismconfig] InfrastructureSupportService-app.json
+01:51:49 [app-ismconfig] InquiryService-app.json
+01:51:49 [app-ismconfig] ocef-app.json
+01:51:49 [app-ismconfig] OnCallDispatch-app.json
+01:51:49 [app-ismconfig] onCallIdentityServer-app.json
+01:51:49 [app-ismconfig] OnCallInfrastructure-app.json
+01:51:49 [app-ismconfig] OnCallProxy-app.json
+01:51:49 [app-ismconfig] onCallRealTimeWebApi-app.json
+01:51:49 [app-ismconfig] onCallWebApi-app.json
+01:51:49 [app-ismconfig] onCallWebsite-app.json
+01:51:49 [app-ismconfig] OutlookCalendarService-app.json
+01:51:49 [app-ismconfig] recommendUnitService-app.json
+01:51:49 [app-ismconfig] restapi-app.json
+01:51:49 [app-ismconfig] schedulerservice-app.json
+01:51:49 [app-ismconfig] tracker-app.json
+01:51:49 [rabbit-install] === RabbitMQ installation on INHACKATHONSRV ===
+01:51:51 [rabbit-install] > C:\OnCall_Setup\_CommonSetup\release\deliverables\Install-RabbitMQ.ps1
+01:51:51 [rabbit-install] Visual C++ runtime present (v14.38.33130.00)
+01:51:51 [rabbit-install] Running otp_win64_27.3.4.17.exe /S
